@@ -1,0 +1,81 @@
+@extends('backend.layouts.app')
+
+@section('pagetitle')
+    <div class="page-title">
+        <div class="title-env">
+            <h1 class="title">@lang('Category')</h1>
+        </div>
+        <div class="breadcrumb-env">
+            <a href="{{ route('backend.categories.create') }}" class="btn btn-success"><span class="fa-plus"></span> @lang('backend.add')</a>
+        </div>
+    </div>
+@endsection
+
+@section('content')
+    <div class="row">
+        <div class="col-md-12">
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="all">
+
+                    <table class="table table-hover members-table middle-align">
+                        <thead>
+                        <tr>
+                            <th>id</th>
+                            <th width="80%">@lang('backend.title')</th>
+                            <th>@lang('backend.action')</th>
+                        </tr>
+                        <tr>
+                            {{ Form::open(['url' => route('backend.categories.index'), 'method' => 'GET']) }}
+                            <th class="hidden-xs hidden-sm"></th>
+                            <th>{{ Form::text('title', request()->title, ['class' => 'form-control', 'autocomplete' => false, 'placeholder' => __('title')]) }}</th>
+                            <th>
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    <i class="fa fa-search">
+
+                                    </i>
+                                </button>
+                            </th>
+                            {{ Form::close() }}
+                        </tr>
+                        </thead>
+                        <tbody class="js-sortable" data-url="{{ url('backend/partners/sort/') }}">
+                        @forelse($categories as $category)
+                            <tr class="js-sortable-item" data-id="{{ $category->id }}">
+                                <td class="hidden-xs hidden-sm">
+                                    <span class="email">{!! $category->id !!}</span>
+                                </td>
+
+                                <td class="hidden-xs hidden-sm">
+                                    <span class="email">{!! $category->title !!}</span>
+                                </td>
+                                <td>
+                                    <a href="{{ route('backend.categories.edit',['category'=> $category]) }}" class="btn btn-sm btn-success">
+                                        <i class="linecons-pencil"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6"><p class="text-center">@lang('backend.not_found')</p></td>
+                            </tr>
+                        @endforelse
+                        </tbody>
+                    </table>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                        </div>
+                        <div class="col-sm-6 text-right text-center-sm">
+                            {{ $categories->appends([request()])->links() }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('scripts')
+    <script src="{{ url('assets/js/inputmask/jquery.inputmask.bundle.js') }}"></script>
+@endsection

@@ -12,7 +12,7 @@
                 </a>
             </li>
             <li>
-                <a href="">
+                <a href="{{ route('backend.categories.index') }}">
                     <i class="fa-paragraph"></i>
                     <span class="title">Категории</span>
                 </a>

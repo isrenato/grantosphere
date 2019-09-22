@@ -12,9 +12,11 @@
         "barryvdh/laravel-debugbar": "^3.2",
         "fideloper/proxy": "^4.0",
         "fzaninotto/faker": "^1.8",
+        "intervention/image": "^2.5",
         "isrenato/laravel-js-validation": "dev-master",
         "laravel/framework": "5.8.*",
         "laravel/tinker": "^1.0",
+        "laravelcollective/html": "~5.0",
         "unisharp/laravel-settings": "^2.0",
         "zizaco/entrust": "^1.9"
     },

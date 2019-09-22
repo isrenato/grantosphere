@@ -17,6 +17,7 @@ class CreateCategoriesTable extends Migration
             $table->bigIncrements('id')->unsigned();
             $table->string('title', 128);
             $table->string('slug', 128)->index();
+            $table->integer('position')->default(0);
             $table->timestamps();
             $table->unique('slug');
             $table->unique('title');

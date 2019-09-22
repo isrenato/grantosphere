@@ -2,9 +2,11 @@
 
 namespace App\Models\Category;
 
+use App\Helpers\Helpers;
 use App\Models\Grant\Grant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Storage;
 
 class Category extends Model
 {
@@ -16,5 +18,14 @@ class Category extends Model
     public function categories_grants(): BelongsToMany
     {
         return $this->belongsToMany(Grant::class);
+    }
+
+    public function getThumbnailAttribute()
+    {
+        return Helpers::getImageCache(
+            Storage::disk('categories')->url($this->id . '/' . $this->image),
+            239,
+            239
+        );
     }
 }

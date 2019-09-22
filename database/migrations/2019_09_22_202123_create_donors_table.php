@@ -18,6 +18,7 @@ class CreateDonorsTable extends Migration
             $table->string('title', 128);
             $table->string('image', 128)->nullable();
             $table->string('slug', 128)->index();
+            $table->integer('position')->default(0);
             $table->timestamps();
             $table->unique('slug');
             $table->unique('title');

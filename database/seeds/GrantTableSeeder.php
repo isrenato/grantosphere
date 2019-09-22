@@ -11,7 +11,6 @@ class GrantTableSeeder extends Seeder
     {
         $categories = Category::all()->pluck('id');
         $faker = Faker\Factory::create();
-        Grant::query()->delete();
         Storage::deleteDirectory(Grant::GALLERY_PATH);
         factory(Grant::class, 32)
             ->create()

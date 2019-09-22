@@ -24,6 +24,7 @@ class CreateGrantsTable extends Migration
             $table->double('cost', 15, 8);
             $table->dateTime('deadline')->nullable();
             $table->boolean('active')->default(false);
+            $table->integer('position')->default(0);
             $table->timestamps();
             $table->unique('title');
             $table->unique('slug');
