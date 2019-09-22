@@ -1,0 +1,46 @@
+version: "3.1"
+
+networks:
+  gts:
+    ipam:
+      config:
+        - subnet: 192.24.1.0/24
+services:
+  nginx:
+    container_name: nginx-gts
+    build: infrastructure/dev/docker/nginx
+    networks:
+      gts:
+        ipv4_address: 192.24.1.4
+    ports:
+      - 80:80
+    working_dir: /var/www/grntoshere
+    volumes:
+      - .:/var/www/grntoshere
+      - ./infrastructure/dev/docker/server-logs:/var/log/nginx
+
+  php-fpm:
+    container_name: php-gts
+    build: infrastructure/dev/docker/php-fpm
+    networks:
+      - gts
+    working_dir: /var/www/grntoshere
+    volumes:
+      - .:/var/www/grntoshere
+      - ./infrastructure/dev/docker/php-fpm/php-ini-overrides.ini:/usr/local/etc/php/conf.d/99-custom.ini
+      - ./infrastructure/dev/docker/server-logs:/var/log/docker
+
+  db:
+    container_name: db-gts
+    image: percona:5.7
+    ports:
+      - 3306:3306
+    volumes:
+      - ./infrastructure/dev/docker/db-data:/var/lib/mysql
+      - ./infrastructure/dev/docker/db/dev.cnf:/etc/mysql/conf.d
+    networks:
+      - gts
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
