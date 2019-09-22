@@ -3,7 +3,6 @@
     namespace App\Http\Controllers\Auth;
 
     use App\Http\Controllers\Controller;
-    use App\Models\Setting\WhiteIp;
     use Illuminate\Foundation\Auth\AuthenticatesUsers;
     use Illuminate\Http\Request;
 
@@ -28,7 +27,7 @@
          *
          * @var string
          */
-        protected $redirectTo = '/';
+        protected $redirectTo = 'backend.dashboard';
 
         /**
          * Create a new controller instance.
@@ -41,18 +40,14 @@
 
         public function loginForm()
         {
-
             if(auth()->check()) {
-
                 return redirect()->back();
             }
-
             return view('backend.auth.login');
         }
 
         public function login (Request $request)
         {
-            // white ip
             auth()->attempt(['email' => $request->email, 'password' => $request->pwd]);
             if (auth()->check()) {
                 return response()->json(['auth' => true]);

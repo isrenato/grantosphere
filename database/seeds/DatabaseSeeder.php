@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Category\Category;
+use App\Models\Donor\Donor;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -12,5 +14,8 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call(UserTableSeeder::class);
+        $this->call(CategoryTableSeeder::class);
+        $this->call(DonorTableSeeder::class);
+        $this->call(GrantTableSeeder::class);
     }
 }

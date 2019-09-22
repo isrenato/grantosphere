@@ -50,13 +50,13 @@
                     };
 
                     $.ajax({
-                        url: '{!! route('auth') !!}',
+                        url: '{!! route('backend.auth') !!}',
                         method: 'post',
                         datatype: 'json',
                         data: {
                             email: $(form).find('#username').val(),
                             pwd: $(form).find('#passwd').val(),
-                            _token: window.laravel.csrftoken,
+                            _token: '{{csrf_token()}}',
                         },
                         success: function(resp)
                         {

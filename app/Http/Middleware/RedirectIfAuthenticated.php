@@ -18,9 +18,8 @@ class RedirectIfAuthenticated
     public function handle($request, Closure $next, $guard = null)
     {
         if (Auth::guard($guard)->check()) {
-            return redirect('/backend');
+            return redirect()->route('backend.dashboard');
         }
-
         return $next($request);
     }
 }
