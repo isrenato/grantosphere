@@ -61,6 +61,7 @@ class GrantRepository
         $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
         $grant = Grant::create($data);
         $this->attachImages($grant);
+        $grant->categories_grants()->sync($this->request->categories_grants);
         return $grant;
     }
 
@@ -69,6 +70,7 @@ class GrantRepository
         $data = $this->request->all();
         $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
         $grant = Grant::findOrFail($id);
+        $grant->categories_grants()->sync($this->request->categories_grants);
         $grant->update($data);
         $this->attachImages($grant);
         return $grant;
@@ -86,7 +88,7 @@ class GrantRepository
                     storage_path('public/images/grants/' . $grant->id . '/' . $grant->oldImage)
                 );
             }
-            Storage::disk('donors')
+            Storage::disk('grants')
                 ->put(
                     $grant->id . '/' .
                     $grant->image, File::get($this->request->image)

@@ -15,7 +15,7 @@
                         <div class="col-md-10 col-sm-8">
                             <div class="user-img js-parent">
                                 <a href="#" class="js-image-link">
-                                    <img src="{{ isset($donor) ? $donor->menuThumbnail : Helpers::getImageCache() }}"
+                                    <img src="{{ isset($grant) ? $grant->menuThumbnail : Helpers::getImageCache() }}"
                                          class="img-circle"
                                          alt="user-pic"/>
                                 </a>
@@ -23,22 +23,82 @@
                                     {{Form::file('image', ['accept' => 'image/*', 'class' => 'js-thumbnail'])}}
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
                 <div class="member-form-inputs js_parent_div" data-csrf="{{ csrf_token() }}">
                     <div class="row form-group">
-                        <div class="col-sm-3">
+                        <div class="col-sm-2">
                             {{ Form::label('title', __('backend.title') . ' *', ['class' => 'control-label']) }}
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-10">
                             <div class="input-group">
                                 <div class="input-group-addon">
                                     <a href="#"><i class="fa-child"></i></a>
                                 </div>
-                                {{  Form::text('title', null, ['class' => 'form-control', 'data-validate' => 'required', 'data-message-required' => 'Поле обязательно для заполнения', "placeholder" => __('title')])}}
+                                {{  Form::text('title', null, ['class' => 'form-control', 'data-validate' => 'required', 'data-message-required' => 'Поле обязательно для заполнения', "placeholder" => __('backend.title')])}}
                             </div>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-sm-2">
+                            {{ Form::label('slug', __('backend.alias'), ['class' => 'control-label']) }}
+                        </div>
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <a href="#"><i class="fa-child"></i></a>
+                                </div>
+                                {{  Form::text('slug', null, ['class' => 'form-control', 'data-message-required' => 'Поле обязательно для заполнения', "placeholder" => __('backend.alias')])}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-sm-2">
+                            {{ Form::label('cost', __('backend.cost') . ' *', ['class' => 'control-label']) }}
+                        </div>
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <a href="#"><i class="fa-child"></i></a>
+                                </div>
+                                {{  Form::number('cost', null, ['class' => 'form-control', 'data-message-required' => 'Поле обязательно для заполнения', "placeholder" => __('backend.cost')])}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-sm-2">
+                            {{ Form::label('donors', __('backend.donors') . ' *', ['class' => 'control-label']) }}
+                        </div>
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <a href="#"><i class="fa-child"></i></a>
+                                </div>
+                                {!! Form::select('donor_id', $donors, null, ['class'=>'form-control select2 js-chosen', 'placeholder' => 'Choose something...']) !!}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-sm-2">
+                            {{ Form::label('categories', __('backend.categories') . ' *', ['class' => 'control-label']) }}
+                        </div>
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <a href="#"><i class="fa-child"></i></a>
+                                </div>
+                                {!! Form::select('categories_grants[]', $categories, null, ['class'=>'form-control select2 js-chosen', 'multiple' => 'multiple']) !!}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row form-group">
+                        <div class="col-sm-2">
+                            {{ Form::label('description', __('backend.content') . ' *', ['class' => 'control-label']) }}
+                        </div>
+                        <div class="col-sm-10">
+                                {!! Form::textarea('description', null, ['class'=>'form-control ckeditor js-textarea']) !!}
                         </div>
                     </div>
                 </div>

@@ -10,7 +10,7 @@
                     <a href="{{ route('backend.dashboard') }}"><i class="fa-home"></i>@lang('backend.home')</a>
                 </li>
                 <li>
-                    <a href="{{ route('backend.categories.index') }}">@lang('backend.donors')</a>
+                    <a href="{{ route('backend.grants.index') }}">@lang('backend.grants')</a>
                 </li>
                 <li class="active">
                     <strong>@lang('backend.edit_donor')</strong>
@@ -20,12 +20,12 @@
     </div>
 @endsection
 @section('content')
-    {!! Form::model($donor, ['url' => route('backend.donors.update',['id'=> $donor->id]), 'novalidate' => 'novalidate', 'method'=>'PUT','autocomplete'=>'off', 'files' => true]) !!}
-    {{ Form::hidden('oldImage', $donor->image) }}
-    @include('backend.donors.fields')
+    {!! Form::model($grant, ['url' => route('backend.grants.update',['id'=> $grant->id]), 'novalidate' => 'novalidate', 'method'=>'PUT','autocomplete'=>'off', 'files' => true]) !!}
+    {{ Form::hidden('oldImage', $grant->image) }}
+    @include('backend.grants.fields')
     {!! Form::close() !!}
     <div class="hidden">
-        {!! Form::open(['route' => ['backend.donors.destroy', $donor->id], 'method' => 'delete']) !!}
+        {!! Form::open(['route' => ['backend.grants.destroy', $grant->id], 'method' => 'delete']) !!}
         {!! Form::submit(__('backend.delete'), ['class' => 'btn btn-danger js-destroy', 'onclick' => "return confirm('" . __('backend.are_you_sure') . "')"]) !!}
         {!! Form::close() !!}
     </div>

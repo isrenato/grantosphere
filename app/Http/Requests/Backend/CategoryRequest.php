@@ -24,7 +24,7 @@ class CategoryRequest extends FormRequest
     public function rules()
     {
         return [
-            'title' => 'required|string|regex:/^[-a-z0-9]+$/|unique:categories,title' . $this->route('category'),
+            'title' => 'required|string|unique:categories,title,' . $this->route('category'),
         ];
     }
 }

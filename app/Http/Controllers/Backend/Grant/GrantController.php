@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class GrantController extends Controller
@@ -49,7 +50,10 @@ class GrantController extends Controller
      */
     public function create(): View
     {
-        return view('backend.grants.create');
+        return view('backend.grants.create', [
+            'categories' => Category::all()->pluck('title', 'id'),
+            'donors' => Donor::all()->pluck('title', 'id'),
+        ]);
     }
 
     /**
@@ -73,8 +77,11 @@ class GrantController extends Controller
      */
     public function edit($id): View
     {
-        return view('backend.donors.edit', [
-            'grant' => Grant::findOrFail($id)
+        $grant = Grant::with(['categories_grants'])->findOrFail($id);
+        return view('backend.grants.edit', [
+            'grant' => $grant,
+            'categories' => Category::all()->pluck('title', 'id'),
+            'donors' => Donor::all()->pluck('title', 'id'),
         ]);
     }
 

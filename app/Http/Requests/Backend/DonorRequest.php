@@ -24,7 +24,7 @@ class DonorRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => 'required|string|regex:/^[-a-z0-9]+$/|unique:donors,title' . $this->route('donor'),
+            'title' => 'required|string|unique:donors,title,' . $this->route('donor'),
             'image' => 'file|image|mimes:jpeg,jpg,png|max:2000'
         ];
     }

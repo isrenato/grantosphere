@@ -13,8 +13,8 @@ $(document).ready(function () {
         readImg(this);
     });
 
-    if ($('.js-ch-multiple').length > 0) {
-        $('.js-ch-multiple').chosen();
+    if ($('.js-chosen').length > 0) {
+        $('.js-chosen').chosen();
     }
 })
 

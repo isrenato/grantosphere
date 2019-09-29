@@ -1,6 +1,7 @@
 version: '3'
 services:
   web:
+    container_name: gsph-ngnx
     image: nginx
     volumes:
       - './docker/conf/nginx/default.conf:/etc/nginx/conf.d/default.conf'
@@ -12,6 +13,7 @@ services:
       - php
       - database
   php:
+    container_name: gsph-php
     build: docker
     restart: always
     volumes:
@@ -24,13 +26,14 @@ services:
     depends_on:
       - database
   database:
+    container_name: gsph-db
     image: 'mysql:5.7'
     volumes:
       - 'dbdata:/var/lib/mysql'
     environment:
-      - MYSQL_ROOT_PASSWORD=secret
-      - MYSQL_DATABASE=homestead
-      - MYSQL_USER=homestead
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+      - MYSQL_DATABASE=${DB_DATABASE}
+      - MYSQL_USER=${DB_USERNAME}
     ports:
       - '3306:3306'
 volumes:

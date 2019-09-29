@@ -13,7 +13,7 @@ class GrantRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,12 @@ class GrantRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'title' => 'required|string|unique:grants,title,' . $this->route('grant'),
+            'slug' => 'nullable|string|regex:/^[-a-z0-9]+$/|unique:grants,slug,' . $this->route('grant'),
+            'image' => 'file|image|mimes:jpeg,jpg,png|max:2000',
+            'donor_id' => 'required|numeric',
+            'categories_grants' => 'required|array|min:1',
+            'cost' => 'required|min:1|max:7|regex:/^\d*(\.\d{1,2})?$/'
         ];
     }
 }

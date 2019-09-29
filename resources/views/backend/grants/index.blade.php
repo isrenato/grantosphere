@@ -32,8 +32,8 @@
                             {{ Form::open(['url' => route('backend.grants.index'), 'method' => 'GET']) }}
                             <th class="hidden-xs hidden-sm"></th>
                             <th>{{ Form::text('title', request()->{'title' ?? ''}, ['class' => 'form-control', 'autocomplete' => false, 'placeholder' => __('title')]) }}</th>
-                            <th>{!! Form::select('donor', $donors, request('donor' ?? ''),['class'=>'form-control js-ch-multiple', 'placeholder' => 'Choose something...']) !!}</th>
-                            <th>{!! Form::select('category', $categories, request('category' ?? ''),['class'=>'form-control js-ch-multiple', 'placeholder' => 'Choose something...']) !!}</th>
+                            <th>{!! Form::select('donor', $donors, request('donor' ?? ''),['class'=>'form-control js-chosen', 'placeholder' => 'Choose something...']) !!}</th>
+                            <th>{!! Form::select('category', $categories, request('category' ?? ''),['class'=>'form-control js-chosen', 'placeholder' => 'Choose something...']) !!}</th>
                             <th></th>
                             <th>
                                 <button type="submit" class="btn btn-sm btn-success">

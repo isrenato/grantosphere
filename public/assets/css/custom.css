@@ -4,9 +4,13 @@
  *
 */
 
-.js-image-link img{
+.js-image-link img {
     width: 100px;
     height: 100px;
+}
+
+.js-textarea {
+    width: 100%;
 }
 
 

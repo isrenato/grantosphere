@@ -21,6 +21,6 @@
 @endsection
 @section('content')
     {{ Form::open(['url' => route('backend.donors.store'), 'method' => 'POST', 'class' => 'validate', "novalidate" => 'novalidate', 'files' => true]) }}
-    @include('backend.donors.fields')
+    @include('backend.grants.fields')
     {{ Form::close() }}
 @endsection
