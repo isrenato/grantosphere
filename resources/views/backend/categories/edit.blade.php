@@ -28,5 +28,4 @@
         {!! Form::submit(__('backend.delete'), ['class' => 'btn btn-danger js-destroy', 'onclick' => "return confirm('" . __('backend.are_you_sure') . "')"]) !!}
         {!! Form::close() !!}
     </div>
-
 @endsection

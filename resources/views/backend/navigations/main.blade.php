@@ -2,21 +2,19 @@
     <li>
         <a href="#">
             <i class="fa-book"></i>
-            <span class="title">Гранты</span>
+            <span class="title">@lang('backend.grants')</span>
         </a>
-        <ul>
-            <li>
-                <a href="">
-                    <i class="fa-book"></i>
-                    <span class="title">Гранты</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ route('backend.categories.index') }}">
-                    <i class="fa-paragraph"></i>
-                    <span class="title">Категории</span>
-                </a>
-            </li>
-        </ul>
+    </li>
+    <li>
+        <a href="{{ route('backend.categories.index') }}">
+            <i class="fa-paragraph"></i>
+            <span class="title">@lang('backend.categories')</span>
+        </a>
+    </li>
+    <li>
+        <a href="{{ route('backend.donors.index') }}">
+            <i class="fa-book"></i>
+            <span class="title">@lang('backend.donors')</span>
+        </a>
     </li>
 </ul>

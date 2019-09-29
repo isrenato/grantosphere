@@ -4,15 +4,7 @@
  *
 */
 
-.js_clients_phones{
-    padding-bottom: 10px;
-}
-
-.img-section{
-    height: 100%;
-}
-
-#photo_img{
+.js-image-link img{
     width: 100px;
     height: 100px;
 }

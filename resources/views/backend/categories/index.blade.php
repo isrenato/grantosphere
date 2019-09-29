@@ -3,7 +3,7 @@
 @section('pagetitle')
     <div class="page-title">
         <div class="title-env">
-            <h1 class="title">@lang('Category')</h1>
+            <h1 class="title">@lang('backend.categories')</h1>
         </div>
         <div class="breadcrumb-env">
             <a href="{{ route('backend.categories.create') }}" class="btn btn-success"><span class="fa-plus"></span> @lang('backend.add')</a>
@@ -39,7 +39,7 @@
                             {{ Form::close() }}
                         </tr>
                         </thead>
-                        <tbody class="js-sortable" data-url="{{ url('backend/partners/sort/') }}">
+                        <tbody class="js-sortable" data-url="{{ url('backend/donors/sort/') }}">
                         @forelse($categories as $category)
                             <tr class="js-sortable-item" data-id="{{ $category->id }}">
                                 <td class="hidden-xs hidden-sm">

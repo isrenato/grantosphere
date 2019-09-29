@@ -1,19 +1,19 @@
 <?php
 
 namespace App\Helpers;
+
 use Illuminate\Support\Facades\File;
 use Intervention\Image\Facades\Image;
 
 class Helpers
 {
-    public static function getImageCache($path, $width, $height, $folder = null)
+    public static function getImageCache($path = '', $width = 50, $height = 50, $folder = null): string
     {
-        if (!File::exists(public_path() . '/' . $path)
-            || !is_file(public_path() . '/' . $path)
+        if (!File::exists(public_path() . $path)
+            || !is_file(public_path() . $path)
         ) {
             $path = '/assets/images/noimage.png';
         }
-
         $ext = explode('.', $path);
         if (end($ext) == 'svg') {
             return $path;

@@ -23,5 +23,4 @@
     {{ Form::open(['url' => route('backend.categories.store'), 'method' => 'POST', 'class' => 'validate', "novalidate" => 'novalidate', 'files' => true]) }}
     @include('backend.categories.fields')
     {{ Form::close() }}
-
 @endsection

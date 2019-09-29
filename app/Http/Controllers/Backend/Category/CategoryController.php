@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Backend\Category;
 use App\Http\Requests\Backend\CategoryRequest;
 use App\Models\Category\Category;
 use App\Repositories\Category\CategoryRepository;
+use App\Repositories\Category\DonorRepository;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
@@ -18,19 +20,14 @@ class CategoryController extends Controller
         $this->repository = new CategoryRepository($request);
     }
 
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $categories = Category::query()->when(
             $request->has('search'), function ($query) use ($request) {
             return $query->where('title', 'LIKE', "%" . $request->search . "%");
         });
         return view('backend.categories.index', [
-            'categories' => $categories->orderBy('created_at')->paginate(50)
+            'categories' => $categories->latest('updated_at')->paginate(self::LIMIT)
         ]);
     }
 

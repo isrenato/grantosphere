@@ -10,5 +10,6 @@ Route::group(['prefix' => 'backend', 'as' => 'backend.'], function () {
     Route::group(['middleware' => ['auth']], function () {
         Route::get('/dashboard', 'Backend\Dashboard\DashboardController@index')->name('dashboard');
         Route::resource('/categories', 'Backend\Category\CategoryController');
+        Route::resource('/donors', 'Backend\Donor\DonorController');
     });
 });

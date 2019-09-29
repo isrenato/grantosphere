@@ -61,6 +61,12 @@ return [
             'url'    => '/storage/images/categories',
         ],
 
+        'donors' => [
+            'driver' => 'local',
+            'root'   => storage_path('app/public/images/donors'),
+            'url'    => '/storage/images/donors',
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

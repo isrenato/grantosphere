@@ -34,9 +34,7 @@
                 <button type="submit" class="btn btn-success js_form_submit"><span class="fa-save"></span>
                     <b>@lang('backend.save')</b>
                 </button>
-                <button type="submit" class="btn btn-danger js-remove"><span class="fa-save"></span>
-                    <b>@lang('backend.delete')</b>
-                </button>
+                @include('backend.parts.button-remove')
             </div>
         </div>
     </div>

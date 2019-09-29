@@ -10,17 +10,8 @@
 
 
     use App\Models\Category\Category;
-    use App\Models\Client\Address;
-    use App\Models\Client\Client;
-    use App\Models\Filters\FilterValue;
-    use App\Models\Product\Pgroup;
-    use App\Models\Product\Product;
-    use App\Models\Product\ProductImage;
     use Illuminate\Http\Request;
-    use Illuminate\Support\Facades\App;
-    use Illuminate\Support\Facades\Storage;
     use Illuminate\Support\Str;
-    use Ramsey\Uuid\Uuid;
 
     class CategoryRepository
     {
