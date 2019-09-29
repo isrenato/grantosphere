@@ -2,11 +2,13 @@
 
 namespace App\Models\Grant;
 
+use App\Helpers\Helpers;
 use App\Models\Category\Category;
 use App\Models\Donor\Donor;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Storage;
 
 class Grant extends Model
 {
@@ -32,5 +34,14 @@ class Grant extends Model
     public function categories_grants(): BelongsToMany
     {
         return $this->belongsToMany(Category::class);
+    }
+
+    public function getMenuThumbnailAttribute(): ?string
+    {
+        return Helpers::getImageCache(
+            Storage::url(self::GALLERY_PATH . $this->id . "/" . $this->image),
+            56,
+            56
+        );
     }
 }

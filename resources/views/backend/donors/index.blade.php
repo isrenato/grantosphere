@@ -52,7 +52,7 @@
                                     <img src="{{ $donor->menuThumbnail }}" alt="{{ $donor->title }}">
                                 </td>
                                 <td>
-                                    <a href="{{ route('backend.donors.edit',['category'=> $donor]) }}" class="btn btn-sm btn-success">
+                                    <a href="{{ route('backend.donors.edit',['grant'=> $donor]) }}" class="btn btn-sm btn-success">
                                         <i class="linecons-pencil"></i>
                                     </a>
                                 </td>

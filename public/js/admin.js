@@ -12,6 +12,10 @@ $(document).ready(function () {
     $(".js-thumbnail").change(function () {
         readImg(this);
     });
+
+    if ($('.js-ch-multiple').length > 0) {
+        $('.js-ch-multiple').chosen();
+    }
 })
 
 function readImg(input) {

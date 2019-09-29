@@ -1,6 +1,6 @@
 <ul id="main-menu" class="main-menu">
     <li>
-        <a href="#">
+        <a href="{{ route('backend.grants.index') }}">
             <i class="fa-book"></i>
             <span class="title">@lang('backend.grants')</span>
         </a>

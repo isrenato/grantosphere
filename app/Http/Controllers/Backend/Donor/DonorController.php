@@ -3,15 +3,11 @@
 namespace App\Http\Controllers\Backend\Donor;
 
 use App\Http\Requests\Backend\DonorRequest;
-use App\Models\Category\Category;
-use App\Models\Designer\Designer;
 use App\Models\Donor\Donor;
-use App\Repositories\Category\CategoryRepository;
-use App\Repositories\Donor\DonorRepository;
+use App\Repositories\Grant\GrantRepository;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -22,7 +18,7 @@ class DonorController extends Controller
 
     public function __construct(Request $request)
     {
-        $this->repository = new DonorRepository($request);
+        $this->repository = new GrantRepository($request);
     }
 
     public function index(Request $request): View
