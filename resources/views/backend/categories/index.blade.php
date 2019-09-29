@@ -28,7 +28,7 @@
                         <tr>
                             {{ Form::open(['url' => route('backend.categories.index'), 'method' => 'GET']) }}
                             <th class="hidden-xs hidden-sm"></th>
-                            <th>{{ Form::text('title', request()->title, ['class' => 'form-control', 'autocomplete' => false, 'placeholder' => __('title')]) }}</th>
+                            <th>{{ Form::text('search', request()->{'search' ?? ''}, ['class' => 'form-control', 'autocomplete' => false, 'placeholder' => __('title')]) }}</th>
                             <th>
                                 <button type="submit" class="btn btn-sm btn-success">
                                     <i class="fa fa-search">

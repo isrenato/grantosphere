@@ -23,9 +23,9 @@
     {!! Form::model($category, ['url' => route('backend.categories.update',['id'=> $category->id]), 'novalidate' => 'novalidate', 'method'=>'PUT','autocomplete'=>'off', 'files' => true]) !!}
     @include('backend.categories.fields')
     {!! Form::close() !!}
-    <div>
+    <div class="hidden">
         {!! Form::open(['route' => ['backend.categories.destroy', $category->id], 'method' => 'delete']) !!}
-        {!! Form::submit(__('backend.delete'), ['class' => 'btn btn-danger js_destroy', 'onclick' => "return confirm('" . __('backend.are_you_sure') . "')"]) !!}
+        {!! Form::submit(__('backend.delete'), ['class' => 'btn btn-danger js-destroy', 'onclick' => "return confirm('" . __('backend.are_you_sure') . "')"]) !!}
         {!! Form::close() !!}
     </div>
 

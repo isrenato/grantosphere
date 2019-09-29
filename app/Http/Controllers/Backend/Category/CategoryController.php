@@ -25,7 +25,10 @@ class CategoryController extends Controller
      */
     public function index(Request $request)
     {
-        $categories = Category::query();
+        $categories = Category::query()->when(
+            $request->has('search'), function ($query) use ($request) {
+            return $query->where('title', 'LIKE', "%" . $request->search . "%");
+        });
         return view('backend.categories.index', [
             'categories' => $categories->orderBy('created_at')->paginate(50)
         ]);
