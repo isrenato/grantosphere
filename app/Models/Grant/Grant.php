@@ -5,6 +5,7 @@ namespace App\Models\Grant;
 use App\Helpers\Helpers;
 use App\Models\Category\Category;
 use App\Models\Donor\Donor;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -43,5 +44,19 @@ class Grant extends Model
             56,
             56
         );
+    }
+
+    public function getThumbnailAttribute(): ?string
+    {
+        return Helpers::getImageCache(
+            Storage::url(self::GALLERY_PATH . $this->id . "/" . $this->image),
+            130,
+            100
+        );
+    }
+
+    public function getDeadlineDateAttribute()
+    {
+        return Carbon::parse($this->deadline)->format('d.m.y');
     }
 }

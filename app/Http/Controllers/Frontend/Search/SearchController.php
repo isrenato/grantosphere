@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Controllers\Frontend\Search;
+
+use App\Models\Category\Category;
+use App\Http\Controllers\Controller;
+use App\Models\Grant\Grant;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class SearchController extends Controller
+{
+    public function index(): View
+    {
+        return view('frontend.search.index', [
+            'categories' => Category::orderBy('title')
+                ->get()
+                ->pluck('title', 'slug')
+        ]);
+    }
+
+    public function search(Request $request)
+    {
+        if ($request->has('category')) {
+            $category = Category::whereSlug($request->category)->firstOrFail();
+            $grants = Grant::with(['donor', 'categories_grants'])
+                ->whereHas('categories_grants', function ($query) use ($category) {
+                    $query->where('category_id', $category->id);
+                });
+            return view('frontend.search.result', [
+                'category' => $category,
+                'grants' => $grants->get()
+            ]);
+        }
+        abort(404);
+    }
+}

@@ -12,7 +12,7 @@ class GrantTableSeeder extends Seeder
         $categories = Category::all()->pluck('id');
         $faker = Faker\Factory::create();
         Storage::deleteDirectory(Grant::GALLERY_PATH);
-        factory(Grant::class, 32)
+        factory(Grant::class, 132)
             ->create()
             ->each(function (Grant $grant) use ($faker, $categories): void {
                 $grant->categories_grants()->sync($categories->random());

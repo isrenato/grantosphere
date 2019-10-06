@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
     <link href="{{ asset('/assets/frontend/css/index.css') }}" rel="stylesheet">
     @yield('styles')
 
     @yield('pagetitle')
 </head>
 
-<body class="search">
+<body class="@yield('bodyClass')">
 <header>
     <div>
         <div id="toggle">
@@ -30,10 +28,12 @@
 @include('frontend.parts.menu')
 
 @yield('content')
+
 <script
     src="https://code.jquery.com/jquery-3.4.1.min.js"
     integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
     crossorigin="anonymous"></script>
+@yield('scripts')
 <script src="{{ asset('/assets/frontend/js/index.js') }}"> </script>
 
 </body>
