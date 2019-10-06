@@ -16,6 +16,13 @@ $(document).ready(function () {
     if ($('.js-chosen').length > 0) {
         $('.js-chosen').chosen();
     }
+
+    if ($('.datetimepicker').length > 0) {
+        $('.datetimepicker').datetimepicker({
+            format: 'yyyy-mm-dd hh:ii:ss',
+            autoclose: true
+        });
+    }
 })
 
 function readImg(input) {

@@ -42,6 +42,32 @@
                     </div>
                     <div class="row form-group">
                         <div class="col-sm-2">
+                            {{ Form::label('source_link', __('backend.source_link'), ['class' => 'control-label']) }}
+                        </div>
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <a href="#"><i class="fa-child"></i></a>
+                                </div>
+                                {{  Form::text('source_link', null, ['class' => 'form-control', "placeholder" => __('backend.source_link')])}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-sm-2">
+                            {{ Form::label('deadline', __('backend.deadline') . ' *', ['class' => 'control-label']) }}
+                        </div>
+                        <div class="col-sm-10">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <a href="#"><i class="fa-child"></i></a>
+                                </div>
+                                {{  Form::text('deadline', null, ['class' => 'form-control datetimepicker',  'data-validate' => 'required', 'data-message-required' => 'Поле обязательно для заполнения', "placeholder" => __('backend.deadline')])}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-sm-2">
                             {{ Form::label('slug', __('backend.alias'), ['class' => 'control-label']) }}
                         </div>
                         <div class="col-sm-10">
@@ -98,7 +124,7 @@
                             {{ Form::label('description', __('backend.content') . ' *', ['class' => 'control-label']) }}
                         </div>
                         <div class="col-sm-10">
-                                {!! Form::textarea('description', null, ['class'=>'form-control ckeditor js-textarea']) !!}
+                            {!! Form::textarea('description', null, ['class'=>'form-control ckeditor js-textarea']) !!}
                         </div>
                     </div>
                 </div>
@@ -115,3 +141,11 @@
             </div>
         </div>
     </div>
+
+    @section('styles')
+        <link rel="stylesheet" href="{{ url('assets/css/bootstrap-datetimepicker.css') }}">
+    @endsection
+
+    @section('scripts')
+        <script src="{{ url('assets/js/bootstrap-datetimepicker.min.js') }}"></script>
+@endsection

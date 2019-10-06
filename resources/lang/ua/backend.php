@@ -7,6 +7,8 @@ return [
     'action' => 'Дія',
     'title' => 'Тайтл',
     'not_found' => 'Не знайдено',
+    'source_link' => 'Ссилка',
+    'deadline' => 'Deadline',
     'alias' => 'Аліас',
     'main' => 'Головна',
     'home' => 'Головна',
