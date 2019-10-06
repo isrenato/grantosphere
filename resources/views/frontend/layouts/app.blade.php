@@ -1,1 +1,40 @@
-<?php
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <link href="{{ asset('/assets/frontend/css/index.css') }}" rel="stylesheet">
+    @yield('styles')
+
+    @yield('pagetitle')
+</head>
+
+<body class="search">
+<header>
+    <div>
+        <div id="toggle">
+            <div class="one"></div>
+            <div class="two"></div>
+            <div class="three"></div>
+        </div>
+        <!--<a class="menu"><img src="/scope/img/menu.png"></a>-->
+    </div>
+    <div>
+        <a class="reminder"><span class="icon-vector"></span></a>
+        <a class="out"><span class="icon-out"></span></a>
+    </div>
+</header>
+
+@include('frontend.parts.menu')
+
+@yield('content')
+<script
+    src="https://code.jquery.com/jquery-3.4.1.min.js"
+    integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
+    crossorigin="anonymous"></script>
+<script src="{{ asset('/assets/frontend/js/index.js') }}"> </script>
+
+</body>
+</html>
