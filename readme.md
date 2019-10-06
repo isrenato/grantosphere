@@ -21,3 +21,8 @@
 10. Do migrations & seeds:  `php artisan migrate:fresh --seed`
 
 11. Clear cache `php:artisan clear:cache`
+
+**Admin**
+* `{siteUrl}/backend`
+* login: `admin@example.com`
+* pass: `123456`
