@@ -10,7 +10,11 @@ class GrantController extends Controller
 {
     public function index(?string $slug)
     {
-        $grant = Grant::with(['donor', 'categories_grants'])
+        $grant = Grant::with([
+            'donor',
+            'categories_grants',
+            'categories_grants.icoclass'
+        ])
             ->where('deadline', '>', date('Y-m-d H:i:s'))
             ->whereSlug($slug)
             ->firstOrFail();

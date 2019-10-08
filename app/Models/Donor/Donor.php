@@ -31,4 +31,13 @@ class Donor extends Model
             56
         );
     }
+
+    public function getThumbnailInnerAttribute(): ?string
+    {
+        return Helpers::getImageCache(
+            Storage::url(self::GALLERY_PATH . $this->id . "/" . $this->image),
+            140,
+            42
+        );
+    }
 }

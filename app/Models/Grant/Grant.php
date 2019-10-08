@@ -55,6 +55,15 @@ class Grant extends Model
         );
     }
 
+    public function getThumbnailInnerAttribute(): ?string
+    {
+        return Helpers::getImageCache(
+            Storage::url(self::GALLERY_PATH . $this->id . "/" . $this->image),
+            460,
+            280
+        );
+    }
+
     public function getDeadlineDateAttribute()
     {
         return Carbon::parse($this->deadline)->format('d.m.y');

@@ -23,7 +23,7 @@ class SearchController extends Controller
     {
         if ($request->has('category')) {
             $category = Category::whereSlug($request->category)->firstOrFail();
-            $grants = Grant::with(['donor', 'categories_grants'])
+            $grants = Grant::with(['donor', 'categories_grants', 'categories_grants.icoclass'])
                 ->where('deadline', '>', date('Y-m-d H:i:s'))
                 ->whereHas('categories_grants', function ($query) use ($category) {
                     $query->where('category_id', $category->id);

@@ -14,18 +14,18 @@
     <div class="grant_content">
         <div class="right_content">
             <div class="flex flex-column">
-                <div class="img_grant" style="background-image: url(' {{ $grant->thumbnail }} "></div>
+                <div class="img_grant" style="background-image: url('{{ $grant->thumbnailInner }}')"></div>
                 <div>
-                    <span>550 000 грн</span>
+                    <span>{{ $grant->cost }} @lang('frontend.uah')</span>
                 </div>
                 <div class="flex flex-space-between ">
                     <div class="g_category">@foreach($grant->categories_grants as $category)
-                            <span class="icon-dollar"></span> {{ $category->title }}
+                            <span class="{{ $category->icoclass->name }}"></span> {{ $category->title }}
                         @endforeach</div>
                     <div class="g_time"><span class="icon-time"></span> {{ $grant->deadlineDate }}</div>
                 </div>
                 <div class="partner_logo">
-                    <img src="http://localhost/scope/img/partner_icon.png">
+                    <img src="{{ $grant->donor->thumbnailInner }}" alt="{{ $grant->donor->title }}">
                 </div>
             </div>
 
@@ -46,9 +46,9 @@
 
         <div class="btn_favorite">
 
-                <button class="like"><span class="icon-star-empty"></span>ДОДАТИ В ОБРАНЕ</button>
+                <button class="like"><span class="icon-star-empty"></span>@lang('frontend.add_to_favourites')</button>
 
-                <button class="submite">ПОДАТИ ЗАЯКУ</button>
+                <button class="submite">@lang('frontend.apply')</button>
 
         </div>
 

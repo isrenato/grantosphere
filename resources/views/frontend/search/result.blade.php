@@ -35,7 +35,7 @@
                         <div class="flex flex-space-between">
                             <div class="g_category">
                                 @foreach($grant->categories_grants as $category)
-                                    <span class="icon-dollar"></span> {{ $category->title }}
+                                    <span class="{{ $category->icoclass->name }}"></span> {{ $category->title }}
                                 @endforeach
                             </div>
                             <div class="g_time"><span class="icon-time"></span> {{ $grant->deadlineDate }}</div>
