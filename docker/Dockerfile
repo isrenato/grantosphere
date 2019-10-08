@@ -22,7 +22,6 @@ RUN buildDeps=" \
         libzip-dev \
         libfontconfig1 \
         libxrender1 \
-        libssl1.0-dev \
         gconf-service \
         libasound2 \
         libatk1.0-0 \
