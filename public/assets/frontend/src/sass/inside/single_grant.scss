@@ -1,0 +1,130 @@
+/*Style for pages: Single grant*/
+.grant{
+  .content{
+    align-items: flex-start;
+  }
+
+  h2{
+    margin-top: 0px;
+  }
+
+  p{
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 26px;
+
+    color: #606060;
+  }
+
+}
+.grant_content{
+  display: inline-flex;
+  justify-content: space-between;
+  width: 100%;
+
+  .right_content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    span{
+      font-family: 'Montserrat', sans-serif;
+      font-style: normal;
+      font-weight: bold;
+      font-size: 29.5143px;
+      line-height: 147%;
+
+
+
+      color: #606060;
+
+    }
+    .g_category, .g_time{
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      span{
+        margin-right: 15px;
+        font-size: 16px;
+      }
+    }
+
+    .partner_logo{
+      margin-top: 20px;
+    }
+  }
+  .left_content{
+    display: flex;
+    flex-direction: column;
+    margin-left: 120px;
+
+    .info_grant{
+      height: 460px;
+      padding-right: 100px!important;
+    }
+  }
+
+  .img_grant{
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 460px;
+    height: 280px;
+    border-radius: 19px;
+
+    margin-bottom: 20px;
+
+  }
+}
+
+.btn_grant{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+
+
+  .back_result{
+    border: 2px solid #3DBF0F;
+    box-sizing: border-box;
+    border-radius: 8px;
+
+    box-shadow: none;
+
+    font-size: 18px;
+    line-height: 22px;
+    text-align: center;
+
+    color: #3DBF0F;
+
+    background: rgba(255, 255, 255, 0);
+  }
+
+  .submite{
+    width: 242px;
+  }
+
+  .like{
+    box-shadow: none;
+    color: #3DBF0F;
+
+    width: auto;
+    height: auto;
+    background: none;
+
+    margin-right: 25px;
+    span{
+      position: relative;
+      left: 0;
+      margin-right: 15px;
+
+      font-size: 32px;
+    }
+  }
+}
+
+.btn_favorite{
+  display: flex;
+}

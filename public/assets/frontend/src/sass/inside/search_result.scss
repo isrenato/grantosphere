@@ -1,0 +1,145 @@
+/*Style for pages: Search result, My grants*/
+
+
+.result, .grant {
+  background: url(../../img/background_re.jpg);
+  justify-content: center;
+  .content {
+    box-sizing: border-box;
+    padding: 130px 0;
+    width: 1280px;
+  }
+
+  h4 {
+    margin: 0px;
+  }
+
+  button {
+    width: 325px;
+
+    margin-top: 77px;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    span {
+      position: absolute;
+      left: 15px;
+    }
+  }
+
+  form {
+    margin: 0;
+
+    select {
+      width: 135px;
+      height: 25px;
+
+      border: none;
+      background: rgba(255, 255, 255, 0);
+
+      box-shadow: none;
+
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 17px;
+
+      color: #4E4E4E;
+    }
+  }
+}
+
+.grants_content {
+  height: 480px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+  .single_grant {
+    display: flex;
+    justify-content: space-between;
+
+    width: 31%;
+    height: 100px;
+
+    margin-bottom: 20px;
+    margin-top: 20px;
+
+    .g_img {
+      display: block;
+      height: 100px;
+      width: 100px;
+
+      border-radius: 8px;
+    }
+
+    a {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .g_info {
+      width: fit-content;
+      margin-left: 15px;
+      width: calc(100% - 115px);
+    }
+
+
+  }
+
+}
+
+.g_category {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 15px;
+
+  color: #747474;
+}
+
+.g_time {
+  font-family: 'Montserrat', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 15px;
+
+  color: #747474;
+}
+
+.custom-scroll_inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-right: 20px !important;
+}
+
+.my_grants_sort {
+  display: flex;
+  align-items: center;
+
+  margin-bottom: 28px;
+  a {
+    font-weight: 500;
+    font-size: 22.7701px;
+    line-height: 28px;
+
+    color: #3DBF0F;
+
+    margin-right: 50px;
+  }
+  a.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 160px;
+    height: 52px;
+    color: white;
+    background: #3DBF0F;
+    border-radius: 8px;
+  }
+}

@@ -11,6 +11,7 @@ class GrantController extends Controller
     public function index(?string $slug)
     {
         $grant = Grant::with(['donor', 'categories_grants'])
+            ->where('deadline', '>', date('Y-m-d H:i:s'))
             ->whereSlug($slug)
             ->firstOrFail();
         return view('frontend.grant.index', [

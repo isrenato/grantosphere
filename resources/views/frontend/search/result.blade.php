@@ -24,12 +24,14 @@
             </div>
         </div>
 
-        <div class="grant_content">
+        <div class="grants_content">
             @forelse($grants as $grant)
                 <div class="single_grant">
                     <div class="g_img" style="background: url('{{ $grant->thumbnail }}') "></div>
                     <div class="g_info flex flex-column flex-space-between">
-                        <div><a href="{{ route('frontend.grant.index', ['slug' => $grant->slug]) }}">{{ $grant->title }}</a></div>
+                        <div>
+                            <a href="{{ route('frontend.grant.index', ['slug' => $grant->slug]) }}">{{ $grant->title }}</a>
+                        </div>
                         <div class="flex flex-space-between">
                             <div class="g_category">
                                 @foreach($grant->categories_grants as $category)
@@ -44,10 +46,10 @@
                 @lang('frontend.not_found')
             @endforelse
         </div>
-        <a href="#">
-            <button onclick="location.href='{{ route('frontend.search.index') }}';"><span
+
+        <button onclick="location.href='{{ route('frontend.search.index') }}';"><span
                     class="icon-arrow-left"></span> @lang('frontend.to_search')</button>
-        </a>
+
     </div>
 
 
@@ -55,4 +57,31 @@
 
 @section('scripts')
     <script src="{{ asset('/assets/frontend/js/custom_scroll.js') }}"></script>
+    <script>
+        $('.grants_content').customScroll({
+            prefix: 'custom-scroll_',
+
+            /* vertical */
+            barMinHeight: 10,
+            offsetTop: 0,
+            offsetBottom: 0,
+            /* will be added to offsetBottom in case of horizontal scroll */
+            trackWidth: 100,
+
+            /* horizontal */
+            barMinWidth: 10,
+            offsetLeft: 0,
+            offsetRight: 0,
+            /* will be added to offsetRight in case of vertical scroll */
+            trackHeight: 10,
+
+            /* each bar will have custom-scroll_bar-x or y class */
+            barHtml: '<div />',
+            trackHtml:'<div />',
+
+            /* both vertical or horizontal bar can be disabled */
+            vertical: true,
+            horizontal: false
+        });
+    </script>
 @stop

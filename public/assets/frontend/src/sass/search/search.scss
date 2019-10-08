@@ -1,0 +1,23 @@
+/*Style for search page*/
+.search{
+  form{
+    margin-top: 0;
+  }
+  button{
+    margin-left: 20px;
+    margin-top: 0;
+  }
+
+  .content{
+    justify-content: flex-start;
+    padding-top: 370px;
+  };
+}
+
+select{
+  width: 627px;
+  height: 52px;
+  background: #FFFFFF;
+  box-shadow: inset 0px 4px 10px rgba(94, 94, 94, 0.1);
+  border-radius: 9px;
+}
