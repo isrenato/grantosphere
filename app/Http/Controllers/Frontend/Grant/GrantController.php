@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Frontend\Grant;
 
 use App\Models\Grant\Grant;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
 class GrantController extends Controller

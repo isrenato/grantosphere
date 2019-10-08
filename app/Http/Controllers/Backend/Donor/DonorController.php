@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend\Donor;
 
 use App\Http\Requests\Backend\DonorRequest;
 use App\Models\Donor\Donor;
+use App\Repositories\Donor\DonorRepository;
 use App\Repositories\Grant\GrantRepository;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,7 +19,7 @@ class DonorController extends Controller
 
     public function __construct(Request $request)
     {
-        $this->repository = new GrantRepository($request);
+        $this->repository = new DonorRepository($request);
     }
 
     public function index(Request $request): View
@@ -71,7 +72,7 @@ class DonorController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id): RedirectResponse
+    public function update(DonorRequest $request, $id): RedirectResponse
     {
         return redirect(
             route('backend.donors.edit', ['donor' => $this->repository->update($id)]))

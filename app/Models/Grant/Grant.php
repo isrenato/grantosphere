@@ -41,8 +41,8 @@ class Grant extends Model
     {
         return Helpers::getImageCache(
             Storage::url(self::GALLERY_PATH . $this->id . "/" . $this->image),
-            56,
-            56
+            100,
+            100
         );
     }
 

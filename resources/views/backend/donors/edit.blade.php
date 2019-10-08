@@ -2,7 +2,7 @@
 @section('pagetitle')
     <div class="page-title">
         <div class="title-env">
-            <h1 class="title">@lang('backend.edit_category')</h1>
+            <h1 class="title">@lang('backend.edit_donor')</h1>
         </div>
         <div class="breadcrumb-env">
             <ol class="breadcrumb bc-1">
