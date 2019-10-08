@@ -7,6 +7,7 @@ use App\Models\Category\Category;
 use App\Models\Category\Icoclass;
 use App\Repositories\Category\CategoryRepository;
 use App\Repositories\Category\DonorRepository;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\View\View;
@@ -37,7 +38,7 @@ class CategoryController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(): View
     {
         return view('backend.categories.create', [
             'icoclasses' => Icoclass::all()->pluck('name', 'id')
@@ -50,7 +51,7 @@ class CategoryController extends Controller
      * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(CategoryRequest $request)
+    public function store(CategoryRequest $request): RedirectResponse
     {
         return redirect(
             route('backend.categories.edit', ['category' => $this->repository->store()]))
@@ -65,14 +66,14 @@ class CategoryController extends Controller
         ]);
     }
 
-    public function update(CategoryRequest $request, $id)
+    public function update(CategoryRequest $request, $id): RedirectResponse
     {
         return redirect(
             route('backend.categories.edit', ['category' => $this->repository->update($id)]))
             ->with('success', __('backend.updated'));
     }
 
-    public function destroy($id)
+    public function destroy($id): RedirectResponse
     {
         Category::findOrFail($id)->delete();
         return redirect(

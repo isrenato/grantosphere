@@ -24,7 +24,7 @@ class IcoclassRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|string|max:32|unique:icoclasses,name,' . $this->route('icoclass'),
+            'name' => 'required|string|max:32|unique:icoclasses,name,' . $this->route('icon'),
         ];
     }
 }

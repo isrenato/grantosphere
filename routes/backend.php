@@ -12,5 +12,6 @@ Route::group(['prefix' => 'backend', 'as' => 'backend.'], function () {
         Route::resource('/categories', 'Backend\Category\CategoryController');
         Route::resource('/donors', 'Backend\Donor\DonorController');
         Route::resource('/grants', 'Backend\Grant\GrantController');
+        Route::resource('/icons', 'Backend\Category\IcoclassController');
     });
 });
