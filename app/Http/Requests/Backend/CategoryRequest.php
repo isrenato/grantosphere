@@ -25,6 +25,7 @@ class CategoryRequest extends FormRequest
     {
         return [
             'title' => 'required|string|unique:categories,title,' . $this->route('category'),
+            'icoclass_id' => 'required|numeric'
         ];
     }
 }

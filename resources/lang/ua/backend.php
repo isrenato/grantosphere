@@ -29,4 +29,5 @@ return [
     'edit_grant' => 'Редагувати грант',
     'content' => 'Контент',
     'cost' => 'Вартість',
+    'icoclasses' => 'HTML-класи (лого)'
 ];

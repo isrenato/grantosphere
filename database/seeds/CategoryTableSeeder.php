@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Category\Category;
+use App\Models\Category\Icoclass;
 use Illuminate\Database\Seeder;
 
 class CategoryTableSeeder extends Seeder

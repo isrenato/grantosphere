@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend\Category;
 
 use App\Http\Requests\Backend\CategoryRequest;
 use App\Models\Category\Category;
+use App\Models\Category\Icoclass;
 use App\Repositories\Category\CategoryRepository;
 use App\Repositories\Category\DonorRepository;
 use Illuminate\Http\Request;
@@ -38,7 +39,9 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        return view('backend.categories.create');
+        return view('backend.categories.create', [
+            'icoclasses' => Icoclass::all()->pluck('name', 'id')
+        ]);
     }
 
     /**
@@ -57,11 +60,12 @@ class CategoryController extends Controller
     public function edit($id)
     {
         return view('backend.categories.edit', [
-            'category' => Category::findOrFail($id)
+            'category' => Category::findOrFail($id),
+            'icoclasses' => Icoclass::all()->pluck('name', 'id')
         ]);
     }
 
-    public function update(Request $request, $id)
+    public function update(CategoryRequest $request, $id)
     {
         return redirect(
             route('backend.categories.edit', ['category' => $this->repository->update($id)]))

@@ -24,6 +24,19 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row form-group">
+                        <div class="col-sm-3">
+                            {{ Form::label('icoclasses', __('backend.icoclasses') . ' *', ['class' => 'control-label']) }}
+                        </div>
+                        <div class="col-sm-9">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <a href="#"><i class="fa-child"></i></a>
+                                </div>
+                                {!! Form::select('icoclass_id', $icoclasses, null, ['class'=>'form-control select2 js-chosen', 'placeholder' => 'Choose something...']) !!}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
