@@ -36,5 +36,8 @@
 @yield('scripts')
 <script src="{{ asset('/assets/frontend/js/index.js') }}"> </script>
 
+
+
+
 </body>
 </html>

@@ -18,12 +18,33 @@
     width: 100%;
     min-height: 100%;
 
+
+    @media (max-width:1366px) {
+      width: 1180px;
+    }
+
+    @media (max-width:1200px) {
+      width: 980px;
+    }
+
+    @media (max-width:1040px) {
+      width: 868px;
+    }
+
+    @media (max-width:900px) {
+      width: 768px;
+    }
+
+    @media (max-width:800px) {
+      width: 568px;
+    }
     .icon {
       width: 457px;
       height: 394px;
     }
   }
 
+  overflow: hidden;
 }
 
 form {

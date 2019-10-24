@@ -4,10 +4,53 @@
 .result, .grant {
   background: url(../../img/background_re.jpg);
   justify-content: center;
+  background-size: cover;
+  @media (max-height:800px) {
+    height: auto;
+    overflow-y: auto;
+
+  }
   .content {
     box-sizing: border-box;
     padding: 130px 0;
     width: 1280px;
+
+    @media (max-width:1366px) {
+      width: 1180px;
+    }
+
+    @media (max-width:1200px) {
+      width: 980px;
+    }
+
+    @media (max-width:1040px) {
+      width: 868px;
+    }
+
+    @media (max-width:900px) {
+      width: 768px;
+    }
+
+    @media (max-width:800px) {
+      width: 568px;
+    }
+
+    @media (max-width:600px) {
+      width: 100%;
+      padding: 30px;
+      padding-top: 50px;
+
+      justify-content: flex-start;
+    }
+
+    @media (max-width:480px) {
+      padding: 15px ;
+      padding-top: 50px;
+
+      justify-content: flex-start;
+    }
+
+
   }
 
   h4 {
@@ -23,9 +66,26 @@
     display: flex;
     justify-content: center;
     align-items: center;
+
+    @media (max-width:600px) {
+      height: 42px;
+      width: 225px;
+
+      margin-top: 15px;
+    }
+
     span {
       position: absolute;
       left: 15px;
+
+      transition: all 0.5s;
+    }
+
+    &:hover{
+      span{
+        left: 5px;
+      }
+
     }
   }
 
@@ -52,10 +112,38 @@
 
 .grants_content {
   height: 480px;
-  width: 100%;
+  width: 1280px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+
+  margin-top: 15px;
+
+  @media (max-width:1366px) {
+    width: 1180px;
+  }
+
+  @media (max-width:1200px) {
+    width: 980px;
+  }
+
+  @media (max-width:1040px) {
+    width: 868px;
+  }
+
+  @media (max-width:900px) {
+    width: 768px;
+  }
+
+  @media (max-width:800px) {
+    width: 568px;
+  }
+
+  @media (max-width:600px) {
+    width: 100%;
+
+
+  }
 
   .single_grant {
     display: flex;
@@ -66,6 +154,13 @@
 
     margin-bottom: 20px;
     margin-top: 20px;
+
+    @media (max-width:1200px) {
+      width: 48%;
+    }
+    @media (max-width:800px) {
+      width: 98%;
+    }
 
     .g_img {
       display: block;
