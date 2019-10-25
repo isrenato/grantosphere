@@ -52,7 +52,7 @@ class GrantController extends Controller
     {
         return view('backend.grants.create', [
             'categories' => Category::all()->pluck('title', 'id'),
-            'donors' => Donor::all()->pluck('title', 'id'),
+            'donors' => Donor::all()->pluck('title', 'id')
         ]);
     }
 

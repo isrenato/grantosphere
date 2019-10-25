@@ -6,6 +6,7 @@ use App\Http\Requests\Backend\CategoryRequest;
 use App\Models\Category\Category;
 use App\Models\Category\Icoclass;
 use App\Repositories\Category\CategoryRepository;
+use App\Repositories\Category\RegionRepository;
 use App\Repositories\Category\DonorRepository;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

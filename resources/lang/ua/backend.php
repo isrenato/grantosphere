@@ -22,17 +22,20 @@ return [
     'edit_grant' => 'Редагувати грант',
     'grants' => 'Гранти',
     'donors' => 'Донори',
+    'head_full_name' => 'ПІБ голови громади',
     'regions' => 'Області',
+    'region' => 'Область',
     'communities' => 'Громади',
     'deleted' => 'Успішно відалено',
     'updated' => 'Успішно оновлено',
     'created' => 'Успішно створено',
     'error' => 'Виникла помилка',
     'image' => 'Миниатюра',
-    'add_grant' => 'Додати грант',
-    'edit_grant' => 'Редагувати грант',
     'edit' => 'Редагувати',
     'content' => 'Контент',
     'cost' => 'Вартість',
-    'icoclasses' => 'HTML-класи (лого)'
+    'icoclasses' => 'HTML-класи (лого)',
+    'email' => 'Email',
+    'phone' => 'Телефон',
+    'active' => 'Active'
 ];
