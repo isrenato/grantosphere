@@ -73,6 +73,12 @@ return [
             'url'    => '/storage/images/grants',
         ],
 
+        'communities' => [
+            'driver' => 'local',
+            'root'   => storage_path('app/public/images/communities'),
+            'url'    => '/storage/images/communities',
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

@@ -13,5 +13,7 @@ Route::group(['prefix' => 'backend', 'as' => 'backend.'], function () {
         Route::resource('/donors', 'Backend\Donor\DonorController');
         Route::resource('/grants', 'Backend\Grant\GrantController');
         Route::resource('/icons', 'Backend\Category\IcoclassController');
+        Route::resource('/regions', 'Backend\Region\RegionController');
+        Route::resource('/communities', 'Backend\Community\CommunityController');
     });
 });

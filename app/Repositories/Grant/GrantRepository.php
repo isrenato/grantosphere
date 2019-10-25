@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: user
- * Date: 30.10.18
- * Time: 10:51
- */
 
 namespace App\Repositories\Grant;
 

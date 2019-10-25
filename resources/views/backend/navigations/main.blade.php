@@ -31,4 +31,16 @@
             <span class="title">@lang('backend.donors')</span>
         </a>
     </li>
+    <li>
+        <a href="{{ route('backend.regions.index') }}">
+            <i class="fa-map-marker"></i>
+            <span class="title">@lang('backend.regions')</span>
+        </a>
+    </li>
+    <li>
+        <a href="{{ route('backend.communities.index') }}">
+            <i class="fa-child"></i>
+            <span class="title">@lang('backend.communities')</span>
+        </a>
+    </li>
 </ul>
