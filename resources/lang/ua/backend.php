@@ -18,6 +18,8 @@ return [
     'categories' => 'Категорії',
     'add' => 'Додати',
     'add_category' => 'Додати категорію',
+    'add_grant' => 'Додати грант',
+    'edit_grant' => 'Редагувати грант',
     'edit_category' => 'Редагувати категорію',
     'grants' => 'Гранти',
     'donors' => 'Донори',

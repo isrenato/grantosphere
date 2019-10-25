@@ -2,7 +2,7 @@
 @section('pagetitle')
     <div class="page-title">
         <div class="title-env">
-            <h1 class="title">@lang('backend.edit_category')</h1>
+            <h1 class="title">@lang('backend.edit_grant')</h1>
         </div>
         <div class="breadcrumb-env">
             <ol class="breadcrumb bc-1">
@@ -13,7 +13,7 @@
                     <a href="{{ route('backend.grants.index') }}">@lang('backend.grants')</a>
                 </li>
                 <li class="active">
-                    <strong>@lang('backend.edit_donor')</strong>
+                    <strong>@lang('backend.edit_grant')</strong>
                 </li>
             </ol>
         </div>
