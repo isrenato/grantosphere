@@ -6,22 +6,18 @@ use Illuminate\Database\Migrations\Migration;
 
 class CreateCommunitiesTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+    private const STRING_LENGTH = 64;
     public function up()
     {
         Schema::create('communities', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('region_id')->unsigned()->nullable();
-            $table->string('title', 64);
-            $table->string('email', 64);
-            $table->string('head_full_name', 64);
+            $table->string('title', self::STRING_LENGTH);
+            $table->string('email', self::STRING_LENGTH);
+            $table->string('head_full_name', self::STRING_LENGTH);
             $table->string('logo')->nullable();
             $table->string('password')->nullable();
-            $table->char('phone', 16)->nullable()->default(null);
+            $table->char('phone', 24)->nullable()->default(null);
             $table->boolean('active')->default(true);
             $table->rememberToken();
             $table->timestamps();

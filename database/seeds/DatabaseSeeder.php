@@ -20,6 +20,6 @@ class DatabaseSeeder extends Seeder
         $this->call(DonorTableSeeder::class);
         $this->call(GrantTableSeeder::class);
         $this->call(RegionTableSeeder::class);
-        $this->call(Community::class);
+        $this->call(CommunityTableSeeder::class);
     }
 }

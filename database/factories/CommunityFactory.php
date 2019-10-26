@@ -14,6 +14,7 @@ $factory->define(Community::class, function (Faker $faker) {
         'active' => $faker->boolean,
         'phone' => $faker->phoneNumber,
         'region_id' => Region::inRandomOrder()->first()->id,
-        'head_full_name' => $faker->firstName . ' ' . $faker->lastName
+        'head_full_name' => $faker->firstName . ' ' . $faker->lastName,
+        'password' => bcrypt('123456')
     ];
 });

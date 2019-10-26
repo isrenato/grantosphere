@@ -15,7 +15,7 @@ class CommunityTableSeeder extends Seeder
     {
         $faker = Faker\Factory::create();
         Storage::deleteDirectory(Community::GALLERY_PATH);
-        factory(Community::class, 12)
+        factory(Community::class, 3)
             ->create()
             ->each(function (Community $community) use ($faker) {
                 Storage::makeDirectory(Community::GALLERY_PATH . $community->id, 755);
