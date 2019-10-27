@@ -21,7 +21,8 @@ Route::group(['as' => 'frontend.'], function () {
         Route::group(['as' => 'grant.'], function () {
             Route::get('grant/{slug}', 'Frontend\Grant\GrantController@index')->name('index');
         });
-        Route::group(['as' => 'favourites.'], function () {
+        Route::group(['as' => 'favourites.', 'prefix' => 'favourites'], function () {
+            Route::get('/', 'Frontend\Favourite\FavouriteController@index')->name('index');
             Route::post('/add/{id}', 'Frontend\Favourite\FavouriteController@add')->name('add');
             Route::post('/remove/{id}', 'Frontend\Favourite\FavouriteController@remove')->name('remove');
         });

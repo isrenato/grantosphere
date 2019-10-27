@@ -1,4 +1,4 @@
-$('.info_grant').customScroll({
+$('.info_grant, .grants_content').customScroll({
     prefix: 'custom-scroll_',
 
     /* vertical */
