@@ -43,7 +43,7 @@ class LoginController extends Controller
 
     public function logout(): RedirectResponse
     {
-        auth()->logout();
+        auth()->guard(self::GUARD_NAME)->logout();
         return redirect(route($this->redirectTo));
     }
 }

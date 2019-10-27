@@ -20,8 +20,10 @@
         <!--<a class="menu"><img src="/scope/img/menu.png"></a>-->
     </div>
     <div>
-        <a class="reminder"><span class="icon-vector"></span></a>
-        <a class="out"><span class="icon-out"></span></a>
+        @if(Auth::guard('community')->check())
+            <a class="reminder"><span class="icon-vector"></span></a>
+            <a class="out" href="{{ route('frontend.logout') }}"><span class="icon-out"></span></a>
+        @endif
     </div>
 </header>
 
@@ -34,9 +36,7 @@
     integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
     crossorigin="anonymous"></script>
 @yield('scripts')
-<script src="{{ asset('/assets/frontend/js/index.js') }}"> </script>
-
-
+<script src="{{ asset('/assets/frontend/js/index.js') }}"></script>
 
 
 </body>
