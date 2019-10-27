@@ -15,6 +15,7 @@ return [
     'grant_title' => 'Мої гранти',
     'uah' => 'грн',
     'add_to_favourites' => 'ДОДАТИ В ОБРАНЕ',
+    'remove_from_favourites' => 'ВИДАЛИТИ З ОБРАНОГО',
     'apply' => 'ПОДАТИ ЗАЯВКУ',
     'login' => 'АВТОРИЗАЦІЯ',
     'empty_email' => 'Введіть E-mail адресу',

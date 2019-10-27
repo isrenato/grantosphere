@@ -4,6 +4,7 @@ namespace App\Models\Grant;
 
 use App\Helpers\Helpers;
 use App\Models\Category\Category;
+use App\Models\Community\Community;
 use App\Models\Donor\Donor;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -35,6 +36,11 @@ class Grant extends Model
     public function categories_grants(): BelongsToMany
     {
         return $this->belongsToMany(Category::class);
+    }
+
+    public function communities_grants(): BelongsToMany
+    {
+        return $this->belongsToMany(Community::class);
     }
 
     public function getMenuThumbnailAttribute(): ?string

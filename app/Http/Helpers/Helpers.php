@@ -2,6 +2,8 @@
 
 namespace App\Helpers;
 
+use App\Models\Community\Community;
+use App\Models\Grant\Grant;
 use Illuminate\Support\Facades\File;
 use Intervention\Image\Facades\Image;
 
@@ -35,6 +37,24 @@ class Helpers
                 ->save($filename);
         }
         return asset('/assets/images/cache/' . ($folder != null ? $folder . '/' : '') . $name);
+    }
+
+    public static function checkIsFavourite(Grant $grant): bool
+    {
+        return $grant
+            ->communities_grants()
+            ->pluck('community_id')
+            ->contains(
+                auth()
+                    ->guard(Community::GUARD_NAME)
+                    ->user()
+                    ->id
+            );
+    }
+
+    public static function getUser(): Community
+    {
+        return auth()->guard(Community::GUARD_NAME)->user();
     }
 
 }

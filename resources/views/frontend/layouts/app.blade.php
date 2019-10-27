@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="{{ asset('/assets/frontend/css/index.css') }}" rel="stylesheet">
     @yield('styles')
 
@@ -37,6 +38,7 @@
     crossorigin="anonymous"></script>
 @yield('scripts')
 <script src="{{ asset('/assets/frontend/js/index.js') }}"></script>
+<script src="{{ asset('/assets/frontend/js/common.js') }}"></script>
 
 
 </body>

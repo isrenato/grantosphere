@@ -3,8 +3,10 @@
 namespace App\Models\Community;
 
 use App\Helpers\Helpers;
+use App\Models\Grant\Grant;
 use App\Models\Region\Region;
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Notifications\Notifiable;
@@ -31,6 +33,11 @@ class Community extends Authenticatable
     public function region(): BelongsTo
     {
         return $this->belongsTo(Region::class);
+    }
+
+    public function communities_grants(): BelongsToMany
+    {
+        return $this->belongsToMany(Grant::class);
     }
 
     public function getMenuThumbnailAttribute(): ?string
