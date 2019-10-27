@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Frontend\Auth;
 
+use App\Http\Requests\Frontend\Auth\LoginRequest;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,6 +15,7 @@ class LoginController extends Controller
     protected const GUARD_NAME = 'community';
 
     protected $redirectTo = 'frontend.login';
+    protected $redirectHome = 'frontend.home';
 
     public function __construct()
     {
@@ -22,13 +24,13 @@ class LoginController extends Controller
 
     public function loginForm()
     {
-        if (auth()->check()) {
-            return redirect()->back();
+        if (auth()->guard(self::GUARD_NAME)->check()) {
+            return redirect(route($this->redirectHome));
         }
         return view('frontend.auth.login');
     }
 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
         auth()->guard(self::GUARD_NAME)
             ->attempt([
@@ -36,9 +38,9 @@ class LoginController extends Controller
                 'password' => $request->password
             ]);
         if (auth()->guard(self::GUARD_NAME)->check()) {
-            return redirect(route('frontend.home'));
+            return redirect(route($this->redirectHome));
         }
-        return response()->json(['auth' => false], 401);
+        return redirect(route($this->redirectTo))->withErrors( __('frontend.incorrect_password'));
     }
 
     public function logout(): RedirectResponse
