@@ -79,7 +79,7 @@ return [
             'model' => User::class,
         ],
         'communities' => [
-            'driver' => 'database',
+            'driver' => 'eloquent',
             'model' => Community::class,
             'table' => 'communities',
         ],
@@ -108,7 +108,7 @@ return [
         ],
         'communities' => [
             'provider' => 'communities',
-            'table' => 'password_resets',
+            'table' => 'community_password_resets',
             'expire' => 60,
         ],
     ],

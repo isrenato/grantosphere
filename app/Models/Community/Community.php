@@ -4,12 +4,16 @@ namespace App\Models\Community;
 
 use App\Helpers\Helpers;
 use App\Models\Region\Region;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Storage;
 
-class Community extends Model
+class Community extends Authenticatable
 {
+    use Notifiable;
+
     public const GALLERY_PATH = 'public/images/communities/';
 
     protected $fillable = [
@@ -34,5 +38,10 @@ class Community extends Model
             100,
             100
         );
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new ResetPassword($token));
     }
 }

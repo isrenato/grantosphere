@@ -19,5 +19,9 @@ return [
     'email_required' => 'Email обов\'язковий',
     'user_disabled_or_not_exists' => 'Користувача не знайдено або його було заблоковано',
     'password_required' => 'Пароль обов\'язковий',
-    'incorrect_password' => 'Введено некорректний пароль'
+    'incorrect_password' => 'Введено некорректний пароль',
+    'recovery_form' => 'Відновлення паролю',
+    'send' => 'Надіслати',
+    'enter' => 'Увійти',
+    'reset_password' => 'Оновити пароль'
 ];

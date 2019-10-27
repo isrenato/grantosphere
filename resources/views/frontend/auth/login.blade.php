@@ -18,7 +18,7 @@
         <button type="submit">@lang('frontend.login')</button>
     {{ Form::close() }}
 
-    <a href="#" class="forgot">@lang('frontend.empty_pass')</a>
+    <a href="{{ route('frontend.recoveryForm') }}" class="forgot">@lang('frontend.forgot_pass')</a>
 
 </div>
 

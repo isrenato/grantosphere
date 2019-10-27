@@ -2,11 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 
+Route::get('/password-reset', 'Frontend\Auth\ResetPasswordController@showResetForm')->name('password.reset');
 Route::group(['as' => 'frontend.'], function () {
     Route::group(['middleware' => ['guest']], function () {
         Route::post('/', 'Frontend\Auth\LoginController@login')->name('auth');
         Route::get('/login', 'Frontend\Auth\LoginController@loginForm')->name('login');
         Route::get('/logout', 'Frontend\Auth\LoginController@logout')->name('logout');
+        Route::get('/recovery', 'Frontend\Auth\RecoveryController@index')->name('recoveryForm');
+        Route::post('/recovery', 'Frontend\Auth\RecoveryController@sendResetLinkEmail')->name('sendResetLink');
+        Route::post('/reset', 'Frontend\Auth\ResetPasswordController@reset')->name('reset');
     });
     Route::group(['middleware' => ['community']], function () {
         Route::get('/', 'Frontend\Search\SearchController@index')->name('home');
