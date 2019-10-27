@@ -11,23 +11,23 @@
 
 <body class="@yield('bodyClass')">
 <header>
-    <div>
-        <div id="toggle">
-            <div class="one"></div>
-            <div class="two"></div>
-            <div class="three"></div>
+    @if(Auth::guard('community')->check())
+        <div>
+            <div id="toggle">
+                <div class="one"></div>
+                <div class="two"></div>
+                <div class="three"></div>
+            </div>
         </div>
-        <!--<a class="menu"><img src="/scope/img/menu.png"></a>-->
-    </div>
-    <div>
-        @if(Auth::guard('community')->check())
+        <div>
             <a class="reminder"><span class="icon-vector"></span></a>
             <a class="out" href="{{ route('frontend.logout') }}"><span class="icon-out"></span></a>
-        @endif
-    </div>
+        </div>
+    @endif
 </header>
-
-@include('frontend.parts.menu')
+@if(Auth::guard('community')->check())
+    @include('frontend.parts.menu')
+@endif
 
 @yield('content')
 

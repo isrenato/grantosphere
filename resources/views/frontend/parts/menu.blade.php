@@ -1,17 +1,17 @@
 <div id="menu" class="hidden">
 
     <div class="flex logo_block">
-        <div class="logo"></div>
-        <h2>Дунаєвецька ОТГ</h2>
+        <div class="logo" style="background-image: url({{ $community->menuThumbnail }})"></div>
+        <h2>{{ $community->title }}</h2>
     </div>
 
     <div class="menu_list">
         <ul>
-            <li><span class="icon-musica-searcher"></span> <a href="#">Пошук грантів</a></li>
-            <li><span class="icon-star"></span> <a href="#">Мої гранти</a></li>
-            <li><span class="icon-info-sign"></span> <a href="#">Як писати грант</a></li>
-            <li><span class="icon-option"></span> <a href="#">Допомога</a></li>
-
+            <li><span class="icon-musica-searcher"></span> <a href="{{ route('frontend.search.index') }}">@lang('frontend.search_grants')</a></li>
+            <li><span class="icon-star"></span> <a href="#">@lang('frontend.search_grants')</a></li>
+            <li><span class="icon-info-sign"></span> <a href="#">@lang('frontend.how_to_write_grant')</a></li>
+            <li><span class="icon-option"></span> <a href="#">@lang('frontend.help')</a></li>
         </ul>
     </div>
+
 </div>

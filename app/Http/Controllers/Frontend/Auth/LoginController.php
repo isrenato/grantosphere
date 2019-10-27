@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend\Auth;
 
 use App\Http\Requests\Frontend\Auth\LoginRequest;
+use App\Models\Community\Community;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,7 +13,7 @@ class LoginController extends Controller
 {
     use AuthenticatesUsers;
 
-    protected const GUARD_NAME = 'community';
+    protected const GUARD_NAME = Community::GUARD_NAME;
 
     protected $redirectTo = 'frontend.login';
     protected $redirectHome = 'frontend.home';

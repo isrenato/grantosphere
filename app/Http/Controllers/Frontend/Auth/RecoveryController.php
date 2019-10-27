@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend\Auth;
 
 use App\Http\Requests\Frontend\Auth\RecoveryPasswordRequest;
+use App\Models\Community\Community;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\Request;
@@ -13,7 +14,7 @@ class RecoveryController extends Controller
 {
     use SendsPasswordResetEmails;
 
-    protected const GUARD_NAME = 'community';
+    protected const GUARD_NAME = Community::GUARD_NAME;
 
     protected $redirectTo = 'frontend.login';
     protected $redirectHome = 'frontend.home';

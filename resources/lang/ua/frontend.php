@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'search_grants' => 'Пошук грантів',
+    'my_grants' => 'Мої гранти',
+    'how_to_write_grant' => 'Як писати грант',
+    'help' => 'Допомога',
     'search' => 'ПОШУК',
     'to_search' => 'ДО ПОШУКУ',
     'search_result' => 'Результати пошуку',

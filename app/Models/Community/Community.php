@@ -14,6 +14,8 @@ class Community extends Authenticatable
 {
     use Notifiable;
 
+    public const GUARD_NAME = 'community';
+
     public const GALLERY_PATH = 'public/images/communities/';
 
     protected $fillable = [
