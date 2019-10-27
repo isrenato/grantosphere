@@ -11,5 +11,9 @@ return [
     'grant_title' => 'Мої гранти',
     'uah' => 'грн',
     'add_to_favourites' => 'ДОДАТИ В ОБРАНЕ',
-    'apply' => 'ПОДАТИ ЗАЯВКУ'
+    'apply' => 'ПОДАТИ ЗАЯВКУ',
+    'login' => 'АВТОРИЗАЦІЯ',
+    'empty_email' => 'Введіть E-mail адресу',
+    'empty_pass' => 'Введіть пароль',
+    'forgot_pass' => 'Забув пароль'
 ];

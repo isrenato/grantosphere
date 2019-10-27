@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Community\Community;
 use App\Models\User;
 
 return [
@@ -43,6 +44,11 @@ return [
             'provider' => 'users',
         ],
 
+        'community' => [
+            'driver' => 'session',
+            'provider' => 'communities',
+        ],
+
         'api' => [
             'driver' => 'token',
             'provider' => 'users',
@@ -72,11 +78,11 @@ return [
             'driver' => 'eloquent',
             'model' => User::class,
         ],
-
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'communities' => [
+            'driver' => 'database',
+            'model' => Community::class,
+            'table' => 'communities',
+        ],
     ],
 
     /*
@@ -97,6 +103,11 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
+            'table' => 'password_resets',
+            'expire' => 60,
+        ],
+        'communities' => [
+            'provider' => 'communities',
             'table' => 'password_resets',
             'expire' => 60,
         ],
