@@ -28,5 +28,7 @@ return [
     'recovery_form' => 'Відновлення паролю',
     'send' => 'Надіслати',
     'enter' => 'Увійти',
-    'reset_password' => 'Оновити пароль'
+    'reset_password' => 'Оновити пароль',
+    'favourites' => 'Обрані',
+    'archive' => 'Архів'
 ];

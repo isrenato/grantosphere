@@ -3,17 +3,21 @@
 namespace App\Http\Controllers\Frontend\Favourite;
 
 use App\Helpers\Helpers;
-use App\Models\Community\Community;
-use Illuminate\Contracts\Auth\Factory as AuthFactory;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 
 class FavouriteController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-
+        $grants = Helpers::getUser()
+            ->communities_grants()
+            ->with(['donor', 'categories_grants', 'categories_grants.icoclass'])
+            ->where('deadline', '>', date('Y-m-d H:i:s'));
+        return view('frontend.profile.favourites.index', [
+            'grants' => $grants->get()
+        ]);
     }
 
     public function add(int $id): ?JsonResponse
