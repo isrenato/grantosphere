@@ -58,6 +58,6 @@
         public function logout ()
         {
             auth()->logout();
-            return redirect('/');
+            return redirect(route('backend.login'));
         }
     }

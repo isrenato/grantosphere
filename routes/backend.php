@@ -16,5 +16,7 @@ Route::group(['prefix' => 'backend', 'as' => 'backend.'], function () {
         Route::resource('/regions', 'Backend\Region\RegionController');
         Route::resource('/communities', 'Backend\Community\CommunityController');
         Route::resource('/users', 'Backend\User\UserController');
+        Route::resource('profile', 'Backend\Profile\ProfileController');
+        Route::get('/logout', 'Auth\LoginController@logout')->name('logout');
     });
 });
