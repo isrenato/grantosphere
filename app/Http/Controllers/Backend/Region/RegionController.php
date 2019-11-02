@@ -7,6 +7,7 @@ use App\Http\Requests\Backend\RegionRequest;
 use App\Models\Category\Category;
 use App\Models\Region\Region;
 use App\Repositories\Region\RegionRepository;
+use App\Repositories\Region\UserRepository;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;

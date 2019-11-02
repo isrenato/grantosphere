@@ -37,5 +37,8 @@ return [
     'icoclasses' => 'HTML-класи (лого)',
     'email' => 'Email',
     'phone' => 'Телефон',
-    'active' => 'Active'
+    'active' => 'Active',
+    'users' => 'Користувачі',
+    'settings' => 'Налаштування',
+    'you_can_not_delete_yourself' => 'Ви не можете видалити себе'
 ];

@@ -37,6 +37,8 @@
     integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
     crossorigin="anonymous"></script>
 @yield('scripts')
+<script src="{{ asset('/assets/frontend/js/custom_scroll.js') }}"></script>
+<script src="{{ asset('/assets/frontend/js/cscroll.js') }}"></script>
 <script src="{{ asset('/assets/frontend/js/index.js') }}"></script>
 <script src="{{ asset('/assets/frontend/js/common.js') }}"></script>
 

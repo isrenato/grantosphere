@@ -43,4 +43,18 @@
             <span class="title">@lang('backend.communities')</span>
         </a>
     </li>
+    <li>
+        <a href="#">
+            <i class="fa-key"></i>
+            <span class="title">@lang('backend.settings')</span>
+        </a>
+        <ul>
+            <li>
+                <a href="{{ route('backend.users.index') }}">
+                    <i class="fa-rocket"></i>
+                    <span class="title">@lang('backend.users')</span>
+                </a>
+            </li>
+        </ul>
+    </li>
 </ul>

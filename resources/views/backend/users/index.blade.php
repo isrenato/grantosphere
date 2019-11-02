@@ -22,20 +22,16 @@
                         <thead>
                         <tr>
                             <th width="10%">id</th>
-                            <th width="15%">Имя</th>
+                            <th width="15%">Name</th>
                             <th width="20%">Email</th>
-                            <th width="10%">Роль</th>
 
                             <th width="10%"></th>
                         </tr>
                         <tr>
                             {{ Form::open(['url' => 'backend/users', 'method' => 'GET']) }}
                             <th></th>
-                            <th>{{ Form::text('name', request()->name, ['class' => 'form-control', 'autocomplete' => false, 'placeholder' => "Автор"]) }}</th>
+                            <th>{{ Form::text('name', request()->name, ['class' => 'form-control', 'autocomplete' => false, 'placeholder' => "Name"]) }}</th>
                             <th>{{ Form::text('email', request()->email, ['class' => 'form-control', 'autocomplete' => false, 'placeholder' => "Email"]) }}</th>
-                            <th>
-                            </th>
-
                             <th>
                                 <button type="submit" class="btn btn-sm btn-success">
                                     <i class="fa fa-search">
@@ -58,18 +54,15 @@
                                 <td class="hidden-xs hidden-sm">
                                     <span class="email">{!! $user->email !!}</span>
                                 </td>
-                                <td class="hidden-xs hidden-sm">
-                                    <span class="email">{!! $user->roles_users()->pluck('name')->first() !!}</span>
-                                </td>
                                 <td>
-                                    <a href="{!! url('backend/users/' . $user->id . '/edit') !!}" class="btn btn-sm btn-success">
+                                    <a href="{{ route('backend.users.edit',['user'=> $user]) }}" class="btn btn-sm btn-success">
                                         <i class="linecons-pencil"></i>
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6"><p class="text-center">По данному запросу результатов не найдено.</p></td>
+                                <td colspan="6"><p class="text-center">@lang('backend.not_found')</p></td>
                             </tr>
                         @endforelse
                         </tbody>

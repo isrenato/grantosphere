@@ -10,7 +10,6 @@
 
     <h1>@lang('frontend.grant_title')</h1>
 
-
     <div class="grant_content">
         <div class="right_content">
             <div class="flex flex-column">
@@ -51,7 +50,3 @@
     </div>
 </div>
 
-@section('scripts')
-    <script src="{{ asset('/assets/frontend/js/custom_scroll.js') }}"></script>
-    <script src="{{ asset('/assets/frontend/js/cscroll.js') }}"></script>
-@stop
