@@ -3,9 +3,7 @@
     <title>{{ $grant->title }}</title>
 @stop
 
-@section('bodyClass')
-    grant
-@stop
+@section('bodyClass') grant @stop
 <div class="content ">
 
     <h1>@lang('frontend.grant_title')</h1>

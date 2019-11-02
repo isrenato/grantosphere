@@ -24,17 +24,19 @@
                             <th>id</th>
                             <th width="20%">@lang('backend.title')</th>
                             <th width="25%">@lang('backend.head_full_name')</th>
-                            <th width="25%">@lang('backend.region')</th>
-                            <th width="15%">@lang('backend.image')</th>
+                            <th width="20%">@lang('backend.region')</th>
+                            <th width="10%">@lang('backend.image')</th>
+                            <th width="10%">@lang('backend.active')</th>
                             <th>@lang('backend.action')</th>
                         </tr>
                         <tr>
-                            {{ Form::open(['url' => route('backend.grants.index'), 'method' => 'GET']) }}
+                            {{ Form::open(['url' => route('backend.communities.index'), 'method' => 'GET']) }}
                             <th class="hidden-xs hidden-sm"></th>
                             <th>{{ Form::text('title', request()->{'title' ?? ''}, ['class' => 'form-control', 'autocomplete' => false, 'placeholder' => __('backend.title')]) }}</th>
                             <th>{{ Form::text('head_full_name', request()->{'head_full_name' ?? ''}, ['class' => 'form-control', 'autocomplete' => false, 'placeholder' => __('backend.head_full_name')]) }}</th>
-                            <th>{!! Form::select('region_id', $regions, request('donor' ?? ''),['class'=>'form-control js-chosen', 'placeholder' => 'Choose something...']) !!}</th>
+                            <th>{!! Form::select('region_id', $regions, request('region_id' ?? ''),['class'=>'form-control js-chosen', 'placeholder' => 'Choose something...']) !!}</th>
                             <th></th>
+                            <th>{!! Form::select('active', ['not active', 'active'], request('active' ?? ''),['class'=>'form-control js-chosen', 'placeholder' => 'Choose something...']) !!}</th>
                             <th>
                                 <button type="submit" class="btn btn-sm btn-success">
                                     <i class="fa fa-search"></i>
@@ -60,6 +62,9 @@
                                 </td>
                                 <td>
                                     <img src="{{ $community->menuThumbnail }}" alt="{{ $community->title }}">
+                                </td>
+                                <td>
+                                    <span class="email">{!! $community->active ? 'active' : '-' !!}</span>
                                 </td>
                                 <td>
                                     <a href="{{ route('backend.communities.edit',['community'=> $community->id]) }}" class="btn btn-sm btn-success">
