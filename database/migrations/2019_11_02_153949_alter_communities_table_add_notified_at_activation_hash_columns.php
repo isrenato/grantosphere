@@ -10,7 +10,7 @@ class AlterCommunitiesTableAddNotifiedAtActivationHashColumns extends Migration
     {
         Schema::table('communities', function (Blueprint $table): void {
             $table->dateTime('notified_at')->nullable();
-            $table->string('activation_hash', 32)->index();
+            $table->string('activation_hash', 32)->index()->nullable();
         });
     }
 

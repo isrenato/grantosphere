@@ -62,7 +62,7 @@
                                 <div class="input-group-addon">
                                     <a href="#"><i class="fa-child"></i></a>
                                 </div>
-                                {{  Form::text('phone', null, ['class' => 'form-control', 'data-message-required' => 'Поле обязательно для заполнения', "placeholder" => __('backend.alias')])}}
+                                {{  Form::text('phone', null, ['class' => 'form-control', 'data-message-required' => 'Поле обязательно для заполнения', "placeholder" => __('backend.phone')])}}
                             </div>
                         </div>
                     </div>

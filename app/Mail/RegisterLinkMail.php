@@ -21,6 +21,6 @@ class RegisterLinkMail extends Mailable
 
     public function build()
     {
-        return $this->view('backend.mails.register-link-mail');
+        return $this->markdown('backend.mails.register-link-mail');
     }
 }

@@ -74,7 +74,11 @@ class CommunityRepository
             ->whereNotNull('email')
             ->get();
         foreach ($communities as $community) {
-            Mail::to($community->email)->send(new RegisterLinkMail($community));
+            try {
+                Mail::to($community->email)->send(new RegisterLinkMail($community));
+            } catch (\Exception $e) {
+                 logger($e->getMessage());
+            }
         }
         return $communities;
     }
