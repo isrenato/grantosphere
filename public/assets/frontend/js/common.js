@@ -19,4 +19,7 @@ $(document).ready(function () {
             }
         });
     })
+    $(document).on('change', '.js-order-input', function () {
+        $(this).closest('form').submit();
+    })
 });

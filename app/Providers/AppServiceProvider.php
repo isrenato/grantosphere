@@ -21,5 +21,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         View::composer('frontend.parts.menu', 'App\ViewComposers\MenuComposer');
+        View::composer('frontend.parts.forms.order-results', 'App\ViewComposers\FormOrderComposer');
     }
 }

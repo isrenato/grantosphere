@@ -11,7 +11,7 @@ return [
     'not_found' => 'Не знайдено',
     'by_view' => 'За переглядами',
     'by_update' => 'За оновленням',
-    'by_title' => 'За переглядами',
+    'by_title' => 'За назвою',
     'grant_title' => 'Мої гранти',
     'uah' => 'грн',
     'add_to_favourites' => 'ДОДАТИ В ОБРАНЕ',

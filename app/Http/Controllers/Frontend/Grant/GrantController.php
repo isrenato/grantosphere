@@ -20,6 +20,7 @@ class GrantController extends Controller
             ->where('deadline', '>', date('Y-m-d H:i:s'))
             ->whereSlug($slug)
             ->firstOrFail();
+        $grant->increment('views');
         return view('frontend.grant.index', [
             'grant' => $grant,
             'likeSection' => view(

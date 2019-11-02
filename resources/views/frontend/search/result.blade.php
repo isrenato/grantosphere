@@ -2,9 +2,7 @@
 @section('title')
     <title>@lang('frontend.search')</title>
 @stop
-@section('bodyClass')
-    result
-@stop
+@section('bodyClass') result @stop
 <div class="content">
     <div class="flex flex-column">
         <div class="flex flex-space-between flex-middle">
@@ -12,16 +10,7 @@
                 <h1>@lang('frontend.search_result')</h1>
                 <h4>{{ $category->title }} ({{ $grants->count() }})</h4>
             </div>
-
-            <div class="sort">
-                <form>
-                    <select>
-                        <option>@lang('frontend.by_view')</option>
-                        <option>@lang('frontend.by_update')</option>
-                        <option>@lang('frontend.by_title')</option>
-                    </select>
-                </form>
-            </div>
+            @include('frontend.parts.forms.order-results')
         </div>
 
         <div class="grants_content">
@@ -48,7 +37,7 @@
         </div>
 
         <button onclick="location.href='{{ route('frontend.search.index') }}';"><span
-                    class="icon-arrow-left"></span> @lang('frontend.to_search')</button>
+                class="icon-arrow-left"></span> @lang('frontend.to_search')</button>
 
     </div>
 

@@ -2,9 +2,7 @@
 @section('title')
     <title>@lang('frontend.my_grants')</title>
 @stop
-@section('bodyClass')
-    result
-@stop
+@section('bodyClass') result @stop
 
 <div class="content">
     <div class="flex flex-column">
@@ -17,15 +15,7 @@
                 </div>
             </div>
 
-            <div class="sort">
-                <form>
-                    <select>
-                        <option>@lang('frontend.by_view')</option>
-                        <option>@lang('frontend.by_update')</option>
-                        <option>@lang('frontend.by_title')</option>
-                    </select>
-                </form>
-            </div>
+            @include('frontend.parts.forms.order-results')
         </div>
 
         <div class="grant_content">
@@ -54,10 +44,5 @@
             <button><span class="icon-arrow-left"></span>@lang('frontend.to_search')</button>
         </a>
     </div>
-
-
 </div>
 
-@section('scripts')
-    <script src="{{ asset('/assets/frontend/js/jquery.nicescroll.min.js') }}"></script>
-@stop

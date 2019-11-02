@@ -28,6 +28,9 @@ class SearchController extends Controller
                 ->whereHas('categories_grants', function ($query) use ($category) {
                     $query->where('category_id', $category->id);
                 });
+            if ($request->has('order')) {
+                $grants->orderBy($request->order);
+            }
             return view('frontend.search.result', [
                 'category' => $category,
                 'grants' => $grants->get()

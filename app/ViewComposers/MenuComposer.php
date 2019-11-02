@@ -8,7 +8,7 @@ use Illuminate\View\View;
 
 class MenuComposer
 {
-    public function compose(View $view)
+    public function compose(View $view): void
     {
         if(auth()->guard(Community::GUARD_NAME)->check()) {
             $view->with([

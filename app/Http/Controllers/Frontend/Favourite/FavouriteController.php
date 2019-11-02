@@ -15,6 +15,9 @@ class FavouriteController extends Controller
             ->communities_grants()
             ->with(['donor', 'categories_grants', 'categories_grants.icoclass'])
             ->where('deadline', '>', date('Y-m-d H:i:s'));
+        if ($request->has('order')) {
+            $grants->orderBy($request->order);
+        }
         return view('frontend.profile.favourites.index', [
             'grants' => $grants->get()
         ]);
@@ -23,11 +26,11 @@ class FavouriteController extends Controller
     public function add(int $id): ?JsonResponse
     {
         Helpers::getUser()->communities_grants()->attach($id);
-            return response()->json([
-                'data' => view('frontend.parts.buttons.unlike', [
-                    'grantId' => $id
-                ])->render()
-            ]);
+        return response()->json([
+            'data' => view('frontend.parts.buttons.unlike', [
+                'grantId' => $id
+            ])->render()
+        ]);
     }
 
     public function remove(int $id): ?JsonResponse

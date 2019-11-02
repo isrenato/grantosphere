@@ -24,6 +24,7 @@ class Grant extends Model
         'cost',
         'deadline',
         'source_link',
+        'views'
     ];
 
     public const GALLERY_PATH = 'public/images/grants/';
