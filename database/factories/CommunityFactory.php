@@ -8,9 +8,11 @@ use App\Models\Region\Region;
 use Faker\Generator as Faker;
 
 $factory->define(Community::class, function (Faker $faker) {
+    $email = $faker->unique()->email;
     return [
         'title' => $faker->unique()->jobTitle,
-        'email' => $faker->unique()->email,
+        'email' => $email,
+        'activation_hash' => md5($email),
         'active' => $faker->boolean,
         'phone' => $faker->phoneNumber,
         'region_id' => Region::inRandomOrder()->first()->id,

@@ -8,6 +8,9 @@
         <div class="breadcrumb-env">
             <a href="{{ route('backend.communities.create') }}" class="btn btn-success"><span class="fa-plus"></span> @lang('backend.add')</a>
         </div>
+        <div class="breadcrumb-env">
+            <a href="{{ route('backend.communities.sendRegLink', request()->all()) }}" class="btn btn-info"><span class="fa-send"></span> @lang('backend.sendRegLink')</a>
+        </div>
     </div>
 @endsection
 

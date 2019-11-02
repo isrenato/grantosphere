@@ -3,7 +3,9 @@
 namespace App\Repositories\Community;
 
 use App\Models\Community\Community;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
@@ -18,32 +20,16 @@ class CommunityRepository
         $this->request = $request;
     }
 
-    public function index(){
-        $basicCommunities = Community::with('region');
-        foreach ($this->request->all() as $key => $value) {
-            if (isset($value)) {
-                switch ($key) {
-                    case 'page':
-                    case 'limit':
-                        break;
-                    case 'region_id':
-                        $basicCommunities->where('region_id', $value);
-                        break;
-                    default:
-                        if (Schema::hasColumn('communities', $key)) {
-                            $basicCommunities
-                                ->where($key, 'like', $value . "%");
-                            break;
-                        }
-                };
-            };
-        };
-        return $basicCommunities->latest('updated_at')->paginate(self::LIMIT);
+    public function index(): LengthAwarePaginator
+    {
+        return $this->filterCommunities()->latest('updated_at')->paginate(self::LIMIT);
     }
 
     public function store(): Community
     {
-        $community = Community::create($this->request->all());
+        $data = $this->request->all();
+        $data['activation_hash'] = md5($this->request->email);
+        $community = Community::create($data);
         $this->attachImages($community);
         return $community;
     }
@@ -76,5 +62,40 @@ class CommunityRepository
             return $community->update();
         }
         return false;
+    }
+
+    public function sendRegLink()
+    {
+        $communities = $this
+            ->filterCommunities()
+            ->whereNotNull('email')
+            ->get();
+        foreach ($communities as $community) {
+
+        }
+    }
+
+    protected function filterCommunities(): Builder
+    {
+        $communities = Community::with('region');
+        foreach ($this->request->all() as $key => $value) {
+            if (isset($value)) {
+                switch ($key) {
+                    case 'page':
+                    case 'limit':
+                        break;
+                    case 'region_id':
+                        $communities->where('region_id', $value);
+                        break;
+                    default:
+                        if (Schema::hasColumn('communities', $key)) {
+                            $communities
+                                ->where($key, 'like', $value . "%");
+                            break;
+                        }
+                };
+            };
+        };
+        return $communities;
     }
 }

@@ -68,4 +68,9 @@ class CommunityController extends Controller
         return redirect()
             ->route('backend.communities.index')->with('success', __('backend.deleted'));
     }
+
+    public function sendRegLink(Request $request): RedirectResponse
+    {
+        $communities = $this->repository->sendRegLink();
+    }
 }

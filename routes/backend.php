@@ -14,6 +14,7 @@ Route::group(['prefix' => 'backend', 'as' => 'backend.'], function () {
         Route::resource('/grants', 'Backend\Grant\GrantController');
         Route::resource('/icons', 'Backend\Category\IcoclassController');
         Route::resource('/regions', 'Backend\Region\RegionController');
+        Route::get('/communities/send-reg-link', 'Backend\Community\CommunityController@sendRegLink')->name('communities.sendRegLink');
         Route::resource('/communities', 'Backend\Community\CommunityController');
         Route::resource('/users', 'Backend\User\UserController');
         Route::resource('profile', 'Backend\Profile\ProfileController');

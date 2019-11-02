@@ -27,7 +27,9 @@ class Community extends Authenticatable
         'logo',
         'phone',
         'active',
-        'region_id'
+        'region_id',
+        'notified_at',
+        'activation_hash'
     ];
 
     public function region(): BelongsTo
