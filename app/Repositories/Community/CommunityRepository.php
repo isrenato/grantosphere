@@ -2,11 +2,14 @@
 
 namespace App\Repositories\Community;
 
+use App\Mail\RegisterLinkMail;
 use App\Models\Community\Community;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
@@ -64,15 +67,16 @@ class CommunityRepository
         return false;
     }
 
-    public function sendRegLink()
+    public function sendRegLink(): Collection
     {
         $communities = $this
             ->filterCommunities()
             ->whereNotNull('email')
             ->get();
         foreach ($communities as $community) {
-
+            Mail::to($community->email)->send(new RegisterLinkMail($community));
         }
+        return $communities;
     }
 
     protected function filterCommunities(): Builder

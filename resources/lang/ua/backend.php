@@ -42,5 +42,6 @@ return [
     'users' => 'Користувачі',
     'settings' => 'Налаштування',
     'you_can_not_delete_yourself' => 'Ви не можете видалити себе',
-    'forbidden' => 'Заборонено'
+    'forbidden' => 'Заборонено',
+    'mail_sended' => 'Листи надіслано'
 ];

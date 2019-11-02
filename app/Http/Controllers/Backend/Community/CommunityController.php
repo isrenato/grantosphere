@@ -71,6 +71,9 @@ class CommunityController extends Controller
 
     public function sendRegLink(Request $request): RedirectResponse
     {
-        $communities = $this->repository->sendRegLink();
+        $this->repository->sendRegLink();
+        return redirect(
+            route('backend.communities.index'))
+            ->with('success', __('backend.mail_sended'));
     }
 }

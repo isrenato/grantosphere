@@ -6,6 +6,7 @@ Route::get('/password-reset', 'Frontend\Auth\ResetPasswordController@showResetFo
 Route::group(['as' => 'frontend.'], function () {
     Route::group(['middleware' => ['guest']], function () {
         Route::post('/', 'Frontend\Auth\LoginController@login')->name('auth');
+        Route::post('/registration/{hash}', 'Frontend\Auth\RegistrationController@registration')->name('registration');
         Route::get('/login', 'Frontend\Auth\LoginController@loginForm')->name('login');
         Route::get('/logout', 'Frontend\Auth\LoginController@logout')->name('logout');
         Route::get('/recovery', 'Frontend\Auth\RecoveryController@index')->name('recoveryForm');
