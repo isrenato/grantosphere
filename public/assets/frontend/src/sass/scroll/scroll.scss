@@ -11,6 +11,7 @@
   *position: absolute; /* ie7 fix */
   *left: 0;
   *right: 0;
+  width: 100%;
 }
 .custom-scroll_inner::-webkit-scrollbar { width: 0; height: 0; }
 .custom-scroll_inner{ -ms-overflow-style: none; }

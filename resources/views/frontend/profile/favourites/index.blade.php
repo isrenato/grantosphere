@@ -18,7 +18,7 @@
             @include('frontend.parts.forms.order-results')
         </div>
 
-        <div class="grant_content">
+        <div class="grants_content">
             @forelse($grants as $grant)
                 <div class="single_grant">
                     <div class="g_img" style="background: url('{{ $grant->thumbnail }}') "></div>
